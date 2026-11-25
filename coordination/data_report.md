@@ -1,33 +1,30 @@
 # 第 14 轮三来源数据报告
 
-2026-11-25 · R14-MS/1.0 · 非测试先导 v0.1
+2026-11-25 · R14-MS/1.0 + S1 · 非测试先导 v0.2
 
 ## 完成量
 
-7 个栏目、29 个列表页全部存档。列表提取 408 条观测、406 个去重地址，22 件详情完成纳排核验。11 件进入先导，共 42 个目标段、7 个同源组。
+初版归档 7 个栏目、29 个列表页，提取 408 条观测、406 个去重地址，核验 22 件详情。S1 增量收录张智、姚彬的两次完整答复，各 9 个非空原段、各 1 个事件组。姚彬的答复已在国家文物局认证账号的官方原文快照定位。两场发布会及衍生作品均登记开发侧暴露。[张智官方实录](https://swt.hubei.gov.cn/hdjl/zxft/zxft.shtml?id=3341&siteId=14) · [姚彬官方实录](https://weibo.com/ttarticle/p/show?id=2309405306108046082130) · [S1 裁决](decision_log.md#r14-ms-04)
 
-| 来源 | 纳入文书 | 目标段 | 同源组 |
+| 来源 | 作品 | 目标段 | 事件组 |
 |---|---:|---:|---:|
 | 政策公文 P | 4 | 13 | 4 |
-| 领导讲话 S | 1 | 9 | 1 |
+| 讲话 S · 开场发言 | 1 | 9 | 1 |
+| 讲话 S · 发布会答复 | 2 | 18 | 2 |
 | 政务新闻 N | 6 | 20 | 4 |
+| 合计 | 13 | 60 | 9 |
 
-两组跨体裁，组数按来源计时重复计入。台账保留纳入、排除和近边界判例，包括正式通告的同文转载、混编访谈、纯视频发布会、政府工作报告及外部媒体报道。普通任免公文和机关新闻保留作常规对照。[发布框审计](../round14-multisource/data/pilot-v0.1/frame_audit.json) · [来源台账](../round14-multisource/data/pilot-v0.1/source_registry.jsonl) · [分组审计](../round14-multisource/data/pilot-v0.1/split_audit.json)
+同一事件的公文与新闻已形成 2 个跨体裁组，表中组数分列时重复计入。[发布框审计](../round14-multisource/data/pilot-v0.1/frame_audit.json) · [S1 轮次与分组核验](../round14-multisource/data/pilot-v0.2/verification.json)
 
-## 数据质量
+## 判读与历史隔离
 
-双盲判读的原始回复、输入白名单与证据位置已留档。来源与四维统计见[判读质量审计](../round14-multisource/data/pilot-v0.1/annotation_audit.json)。
+- **235 / 240 个四维判断单元双判一致，5 个分歧已屏蔽。** S1 新增 72 个判断单元均达一致，均为 0。张智采用 GPT 与 DeepSeek，姚彬及 v0.1 采用两个独立 GPT 会话。v0.1 的 172 条证据引文均可按原文偏移定位，13 个公文目标段均与官方 PDF 对齐。 [质量与掩码审计](../round14-multisource/data/pilot-v0.2/development-pilot-audit.json)
+- **208 件历史身份已登记。** 含早期 23 段所属 15 组、R13 新批 10 组和旧 R14 49 组。已有 48 件规范全文指纹、119 件段落或摘录指纹，v0.1 比对登记 5 个确证身份关系、13 个待查关系。S1 两组与 v0.1 的先导组 ID 无交叉，均已登记暴露。 [历史覆盖审计](../round14-multisource/data/pilot-v0.1/history/exposure_audit.json) · [历史比对关系](../round14-multisource/data/pilot-v0.1/historical_matches.jsonl) · [S1 暴露登记](../round14-multisource/data/pilot-v0.2/event_exposures.jsonl)
 
-- **同一试鸣事件。** 政府通告含受众和行动指引。部门事后新闻的相应段提供设施巡检与试鸣证据，只转述曾发出提示。跨年度通告模板近重复，依据文号和事件日区分，并登记重复文本风险。 [市政府通告](https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/szfwj/202610/t20261021_2865302.shtml) · [国动办报道](https://gdb.wuhan.gov.cn/dtyw/mfyw/202610/t20261027_2868895.shtml)
-- **同一交通规划。** 政策正文的预警与主动处置段可回查具体气象风险及措施。报道摘要对应段保留章节主题和任务分类，缺相应措施细节。新闻中的讲话摘要按 N 留存。[印发原件](https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/szfwj/202611/t20261106_2875297.shtml) · [部门报道](https://jtj.wuhan.gov.cn/jtzx/zwdt/202611/t20261106_2875556.shtml)
-- **历史碰撞。** 台账登记 208 件身份，含早期 23 段所属 15 组、R13 新批 10 组、旧 R14 49 组及其中 37 个先导组。48 件有可直接比对的规范正文哈希，119 件有段落或摘录指纹。与新批详情比对命中 5 个确证身份关系和 13 个待查候选关系，均留在先导或边界。 [历史覆盖审计](../round14-multisource/data/pilot-v0.1/history/exposure_audit.json) · [比对明细](../round14-multisource/data/pilot-v0.1/historical_matches.jsonl)
+## 正式放行缺口
 
-## 风险与决策
+三来源已有 2026 年的先导实物。同年、同机关层级和同题材的共同覆盖尚未核齐，讲话 A 暂无双判一致的正例组。原 238 段仍封存，保管方冲突回执待补。正式训练、固定开发、独立校准、代表性测试和困难测试均为 0 行。[来源×年份×机关覆盖](../round14-multisource/data/pilot-v0.2/coverage_audit.json)
 
-- **讲话支持不足。** 先导只有 2024 年程用文在发布会上的独立开场发言，官方转载页有明确署名，省级首发地址待核。已核验新闻来自 2026 年。三来源共同年份、机关层级及题材尚无法冻结，讲话组数也不足以估算组级精度。 [讲话载体](https://jxj.wuhan.gov.cn/wshd/zxft/202402/t20240222_2362204.html) · [抽样依赖](../round14-multisource/data/pilot-v0.1/sampling_plan.json)
-- **历史独立性。** 原 238 段继续封存，保管方尚无盲比对回执。新批无正式训练、开发、校准或测试行。样本量、配额和训练放行仍待后续据实冻结。
-- **请 Astra 裁决讲话纳入边界。** 政府发布会混编实录中，政府领导的单人答复若可完整定位、脱离记者提问仍可读，能否作为 S 的独立发言单元？已登记武汉市投资促进局局长张智（2025）和武汉市副市长姚彬（2026）两条候选。本批保持边界状态，待裁决再决定是否计入讲话发布框。 [候选核验](../round14-multisource/data/pilot-v0.1/source_followup.jsonl) · [湖北省商务厅实录档案](https://swt.hubei.gov.cn/hdjl/zxft/zxft.shtml?id=3341&siteId=14)
+## 交付
 
-[复算说明](../round14-multisource/data/pilot-v0.1/README.md) · [核验结果](../round14-multisource/data/pilot-v0.1/verification.json)
-
-**后续决定（v0.1 归档后）。** Astra 已批准按完整且可核的单人连续答复抽取 S 作品，同场发言归为一个事件组。张智通过来源资格，可进下一版非测试先导；姚彬待核官方全文或等效底本。上表为 v0.1 实数。[R14-MS-04 裁决与版本影响](../decision_log.md#r14-ms-04)
+先导核验包 `R14-MS-S1-pilot-0.2` 共 60 行。JSONL SHA-256 为 `e12dbd04961b7767a1a1cff6ff0a2c2f4e415b7c67b5372acfd7b8e6bb2fccd2`。逐行用途为 pilot，可用于模型字段接口核验。[先导数据包](../round14-multisource/data/pilot-v0.2/development-pilot-v0.2.jsonl) · [审计回执](../round14-multisource/data/pilot-v0.2/development-pilot-audit.json) · [复算说明](../round14-multisource/data/pilot-v0.2/README.md) · [文件指纹](../round14-multisource/data/pilot-v0.2/SHA256SUMS)

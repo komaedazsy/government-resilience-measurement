@@ -1,17 +1,26 @@
 # 第 14 轮三来源模型训练报告
 
-2026-11-25 · Sol 模型工程 · R14-MS/1.0 · V1.3.2
+2026-11-25 · Sol 模型工程 · R14-MS/1.0 + S1 · V1.3.2
 
-**交接时状态**　离线实现与合成验收已完成，正式拟合与独立推理待放行。初次报告时使用冻结的模型规格。当前正式入口已补齐，可继续底座核验、模型测试与训练流水线；放行条件见 R14-MS-05。[模型任务单](task_training.md) · [当前状态](current_status.md) · [决策日志](decision_log.md#r14-ms-05)
+**当前状态**　BERT、MacBERT 的公开底座已锁定并完成离线加载，四臂、数据审计入口和正式训练的拒绝路径已复验。正式训练待正式开发包通过审计和 Astra 对同一包版本、SHA-256 的放行。已读取交接的两份任务单。初次核对 HEAD 为 `4d6e27b8e9c6c5e75091862a0a9cdc720b022c0e`，复核分支为 `codex/round14-handoff`、HEAD 为 `ab887bd0777bf06d77af0e90897eedf758d4a08f`，模型任务单字节一致。[模型任务单](task_training.md) · [当前状态](current_status.md) · [决策日志](decision_log.md#r14-ms-05)
+
+## 底座实物锁定
+
+| 方案 | 上游仓库和完整 revision | 权重 SHA-256 |
+|---|---|---|
+| B | google-bert/bert-base-chinese · `8f23c25b06e129b6c986331a13d8d025a92cf0ea` | `3404a1ffd8da507042e8161013ba2a4fc49858b4e3f8fbf5ce5724f94883aec3` |
+| M、S-rank、S-bce | hfl/chinese-macbert-base · `a986e004d2a7f2a1c2f5a3edef4e20604a974ed1` | `db0506d985574b80c33eec1cf13bd4c130585568753175871095ca13dbad9e23` |
+
+B 从归档恢复的五个文件逐一匹配官方固定 revision。MacBERT 的七个文件从同一固定 revision 获取。权重对照上游 LFS SHA-256，配置与分词器按上游 Git blob 指纹复验，再统一登记 SHA-256。词表 SHA-256 相同，两个 tokenizer.json 各有独立指纹。两套实物存于工程的 `bases/`，Git 忽略权重。底座清单自身 SHA-256 为 `7e3f855cb976e9faeb6803d3d1e0a83fa8c7a119fc479e5f1e99f6cc15a639a9`。[底座清单](../round14-multisource/model/base-lock.json) · [BERT 上游快照](https://huggingface.co/google-bert/bert-base-chinese/tree/8f23c25b06e129b6c986331a13d8d025a92cf0ea) · [MacBERT 上游快照](https://huggingface.co/hfl/chinese-macbert-base/tree/a986e004d2a7f2a1c2f5a3edef4e20604a974ed1)
 
 ## 对照与交付
 
 | 方案 | 底座与损失 | 对照解释 | 当前核验 |
 |---|---|---|---|
-| B | 中文 BERT-base，CLS 四维线性头，masked BCE | R14 同条件基线 | 归档 BERT 实物成功离线加载，虚构段四维输出有限值。随机小模型完成训练与重载 |
-| M | 中文 MacBERT-base，同 B 的头和损失 | M−B 比较预训练底座替换 | 随机小模型完成训练与重载，正式底座和上游 revision 待核验 |
-| S-rank | 与 M 同起点，共享编码器，定义锚句余弦，同维 CoSENT | 相对 M 比较整套句对方案 | 同维严格正负排序、跨窗聚合、更新与重载通过合成验收 |
-| S-bce | 与 S-rank 同批、同锚句、同编码和尺度，缩放余弦 BCE | S-rank−S-bce 比较训练损失替换 | 与 S-rank 共用监督掩码，更新与重载通过合成验收 |
+| B | 中文 BERT-base，CLS 四维线性头，masked BCE | R14 同条件基线 | 官方底座实物离线加载成功，101,680,132 参数。虚构段四维输出有限值 |
+| M | 中文 MacBERT-base，同 B 的头和损失 | M−B 比较预训练底座替换 | 官方底座实物离线加载成功，101,680,132 参数。虚构段四维输出有限值 |
+| S-rank | 与 M 同起点，共享编码器，定义锚句余弦，同维 CoSENT | 相对 M 比较整套句对方案 | 101,677,056 参数。排序方向、段级聚合、更新与重载通过合成验收 |
+| S-bce | 与 S-rank 同批、同锚句、同编码和尺度，缩放余弦 BCE | S-rank−S-bce 比较训练损失替换 | 101,677,056 参数。与 S-rank 初始四维原始分及工作分逐项相同 |
 
 静态矩阵核验为 27 个主评估格、9 个损失对照格，36 个键唯一。对应 12 个训练条件，每条件种子 13、29、47，共 36 次拟合。四臂固定 512 token、128 token 重叠、每次更新 16 个目标段、3 epochs，AdamW、学习率 2e-5、权重衰减 0.01、线性日程、0.1 预热、末轮检查点。预热步数向上取整。可比性以逻辑批、段级窗口和有效监督核验。当前方案采用 FP32 及确定性执行，CUDA 为所有臂统一配置梯度检查点，实际 GPU 环境和吞吐待放行后的运行记录。[静态矩阵](round14/model_matrix.csv) · [复现入口](../round14-multisource/model/README.md) · [代码指纹](../round14-multisource/model/SHA256SUMS)
 
@@ -24,13 +33,21 @@
 
 上表依据既有报告和模型资产校验。历史误差支持后续核查 A 的因应链及 E 的对象和可执行指引。新一轮尚无可分析的真实预测。旧复算记录中 R11 的 CPU FP32 与历史 GPU BF16 路径在 23 段上无阈值翻转，A 的最大分差为 0.004810。保留精度身份。[R11 GPU 报告](../round11-gpu-20261124.nJqT6f/round11-gpu-report.md) · [R13 路线决定](../round13-20261125/reports/第13轮后续路线决策.md) · [R13 分布诊断](../round14-20261125/reports/第13轮训练失败与数据分布诊断.md) · [历史 CPU 复算](../round14-20261125/reports/冻结模型Mac复算核验.md)
 
-R13 恢复的 BERT 五个底座文件与 R11 声明的指纹一致。其权重 SHA-256 为 `3404a1ffd8da507042e8161013ba2a4fc49858b4e3f8fbf5ce5724f94883aec3`，以该底座加载 R14 B 结构得到 101,680,132 参数。档案未提供足以锁定正式 B 初始快照的上游 revision。正式 B 和 MacBERT 均待确认上游快照与分词器指纹。[BERT 归档指纹](../round11-gpu-20261124.nJqT6f/frozen-bert-sha256.txt) · [R13 资产校验清单](../round13-20261125/BACKUP-MODEL-SHA256SUMS)
+R13 恢复的 BERT 底座文件仍与 R11 归档清单一致，同一底座下的历史 R11 评分方案继续保留自己的组件及工作点。[BERT 归档指纹](../round11-gpu-20261124.nJqT6f/frozen-bert-sha256.txt) · [R13 资产校验清单](../round13-20261125/BACKUP-MODEL-SHA256SUMS)
 
 ## 合成验证与待交接事项
 
-- Mac 本地 14 项测试通过。四种小型编码器均完成三次逻辑更新并保存权重，重载后逐段分数与保存前逐项一致。覆盖 512 token 分窗及 128 token 重叠、同组跨用途拒绝、掩码、盲输入白名单、校准并列取高阈值、加权 AP、完全弃判、同 ID 配对和共享整组重抽。
+- Mac arm64、Python 3.12.6、PyTorch 2.9.1、Transformers 4.57.1、Tokenizers 0.22.2 下 21 项测试通过。四臂小模型各完成三次更新，重载逐段分数一致。正式底座仅做合成文本前向。S1 的合成答复覆盖越界前段为空、同答复后段可保留，真实答复边界由数据侧实物审计。三来源合成开发包的预检输出包含包和回执指纹、各维正负组数与同维排序对数。
+- 正式入口已验证拒绝无放行、决定版本不匹配、开发包被改、回执与逐行版本不符、AI 一致审计未通过、整组跨用途及替换底座清单。读取、哈希和解析使用同一份文件字节。预检、拟合记录和集成清单均保存包版本、开发包 SHA-256 和审计回执 SHA-256。
 - 正式训练入口保存每个拟合的代码快照和哈希、配置、种子、资产指纹、批计划、训练轨迹、末轮权重及开发／校准逐段预测。集成通过后生成逐维开发指标和阈值稳定性，供 Astra 批准冻结。模型保管侧推理入口按候选清单校验全部种子，以独立回执固定预测指纹。
 - 数据就绪审查需开发包、同源组隔离、双 AI 一致监督、匹配配额和封存回执。正式训练前再以实际两套分词器物化批次与分窗，检查 16 段整批、各维正负对、更新数、窗口暴露与语境保留。正式分层重抽算法、整批区间及两位原判敏感性待保管方冻版和独立评分。
-- 本阶段使用归档资产和虚构段进行离线测试，没有连接 GPUShare 或上传资料。后续 GPUShare 路径以本地 SSH 执行，训练节点使用项目运行资产和审核后的开发侧输入。
+- 本阶段使用核验的公开底座和虚构段做离线测试，没有连接 GPUShare 或上传资料。后续 GPUShare 路径以本地 SSH 执行，训练节点使用项目运行资产和审核后的开发侧输入。
 
-本回执仅更新训练报告和新工程目录。Astra 科研决策及状态文件沿用当前版本。
+在工程目录复验。
+
+```sh
+R14_VERIFY_BASES=1 PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 ../../round14-20261125/cpu-env/bin/python -m unittest discover -s tests -v
+shasum -a 256 -c SHA256SUMS
+```
+
+本次代码与底座清单的版本清单 SHA-256 为 `4df689341cdd4aa3709ab3bba438be33cb4dc006efa5f0f8a17df40e5e89618f`。Astra 科研决策及状态文件沿用当前版本。
