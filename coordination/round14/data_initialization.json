@@ -1,0 +1,157 @@
+{
+  "contract_version": "R14-MS-data-init/1.0",
+  "research_protocol": "R14-MS/1.0",
+  "measurement_definition": "V1.3.2",
+  "archived_prompt_sha256": "1371a9549ed465e0281dd6332b74faac47d9934787ab262615d755a14dfd3cf2",
+  "stage": "step_0",
+  "planned_workspace": "round14-multisource/data/",
+  "path_base": "项目根目录",
+  "schemas_only": true,
+  "key_rules": [
+    "work_id 标识唯一原始作品，doc_id 标识可定位载体或版本，target_id 标识该作品冻结后唯一的目标段。镜像和重复附件不重复计入目标段。一个作品只归一种主来源。",
+    "作品以证据边的连通分量归 group_id。每组只分配 pilot/train/dev/calibration/test_rep/test_challenge 之一。未决边涉及的候选组隔离，确认后重放分组并记录版本。",
+    "身份字段缺失显式记 null，并纳入 missing_fields 或原因；未核实身份不发放正式独立资格。哈希使用 SHA-256，散列输入和规范化另存版本，文件散列和文本指纹各自保存。",
+    "段及前后语境随作品同组。证据 start/end 为解码原文的 Unicode 码点半开区间，必须与 quote 逐字对应。每个正判至少一个 target_text 锚点。"
+  ],
+  "tables": {
+    "frame": {
+      "pk": ["frame_id"],
+      "fields": ["source_type", "issuer", "issuer_level", "hosting_site", "channel", "year", "start_date", "end_date", "cutoff_at", "coverage_status", "pagination", "publication_evidence", "missing_periods", "common_support_status"]
+    },
+    "source_registry": {
+      "pk": ["doc_id"],
+      "fk": {"frame_id": "frame.frame_id"},
+      "fields": ["frame_id", "work_id", "source_type", "origin_publisher", "hosting_site", "channel", "title", "canonical_url", "original_url", "issued_at", "fetched_at", "archive_ref", "raw_sha256", "normalized_sha256", "issuer_level", "domain", "source_evidence", "inclusion_status", "reason", "document_number", "speaker", "speaker_role", "occasion", "byline", "upstream_reprint", "original_or_attachment_ref", "event_date", "page_mapping_ref", "missing_fields"]
+    },
+    "source_boundary_register": {
+      "pk": ["case_id"],
+      "fk": {"doc_id": "source_registry.doc_id"},
+      "fields": ["doc_id", "candidate_source_type", "source_evidence", "inclusion_status", "reason", "decision_version"]
+    },
+    "targets": {
+      "pk": ["target_id"],
+      "fk": {"doc_id": "source_registry.doc_id"},
+      "fields": ["doc_id", "paragraph_locator", "page_mapping_ref", "paragraph_sha256", "title", "section", "previous_same_section", "target_text", "next_same_section", "quoted_speaker", "quotation_spans", "segmentation_version"]
+    },
+    "exposure_register": {
+      "pk": ["exposure_id"],
+      "fields": ["source_path", "source_sha256", "round", "historical_use", "historical_group_id", "document_id", "canonical_url", "title", "publication_date", "document_number", "event_key", "body_sha256", "paragraph_sha256", "identity_status", "coverage_gap", "restricted_use", "custodian_receipt_ref"]
+    },
+    "group_edges": {
+      "pk": ["edge_id"],
+      "fk": {"left_doc_id": "source_registry.doc_id", "right_doc_id": "source_registry.doc_id", "exposure_id": "exposure_register.exposure_id"},
+      "fields": ["left_doc_id", "right_doc_id", "exposure_id", "edge_type", "evidence", "decision", "match_rule_version", "reviewer", "decided_at"],
+      "constraint": "right_doc_id 与 exposure_id 恰填一项。记录同稿、附件、近重复、同事件改写及转载引语证据。日期、机关及主题相同只触发复核。"
+    },
+    "group_assignment": {
+      "pk": ["assignment_version", "doc_id"],
+      "fk": {"doc_id": "source_registry.doc_id"},
+      "fields": ["work_id", "group_id", "split", "assignment_status", "reason", "edge_snapshot_sha256"],
+      "constraint": "每版 group_id、work_id 各自只对应一种 split，隔离组的 split 为 null。"
+    },
+    "split_audit": {
+      "pk": ["audit_version"],
+      "fields": ["assignment_version", "groups_by_split", "documents_by_split", "targets_by_split", "cross_source_groups_by_split", "pairwise_group_overlaps", "historical_confirmed_conflicts", "historical_pending_conflicts", "uncompared_scope", "excluded_count", "coverage_evidence", "independence_status"]
+    },
+    "sampling_plan": {
+      "pk": ["sampling_version", "target_id"],
+      "fk": {"target_id": "targets.target_id", "frame_id": "frame.frame_id"},
+      "fields": ["frame_id", "group_id", "split", "group_stratum", "frame_cutoff", "frame_hash", "seed", "group_probability", "conditional_target_probability", "final_probability", "group_cap", "backup_rank", "replacement_rule", "challenge_reason", "matching_quota_ref", "resampling_algorithm_version"],
+      "constraint": "代表性队列 final_probability 为两级概率乘积。多体裁组只有一个抽样层。困难队列保存定向理由且概率置 null。按公布框的覆盖范围推断。"
+    },
+    "annotation_manifest": {
+      "pk": ["reference_version", "target_id", "reader_slot", "attempt"],
+      "fk": {"target_id": "targets.target_id"},
+      "fields": ["blind_row_id", "model_family", "model_version_or_deployment_id", "traceability_scope", "session_batch", "prompt_ref", "prompt_sha256", "parameters", "input_sha256", "raw_response_ref", "executed_at", "retry_of", "parse_status"]
+    },
+    "annotation_votes": {
+      "pk": ["reference_version", "target_id", "reader_slot", "attempt", "dimension"],
+      "fk": {"reference_version,target_id,reader_slot,attempt": "annotation_manifest"},
+      "fields": ["label", "status", "reason", "evidence", "claim_status", "action_agent", "agent_role", "audience", "function", "evidence_validation"],
+      "enums": {"dimension": ["R", "C", "A", "E"], "label": [1, 0, null], "status": ["valid", "uncertain", "unassessed", "request_failed", "invalid_evidence", "invalid_response"], "claim_status": ["plan", "implementation", "self_reported_outcome", "capacity_gap", null]},
+      "evidence_fields": ["field", "start", "end", "quote"]
+    },
+    "consensus_reference": {
+      "pk": ["reference_version", "target_id", "dimension"],
+      "fk": {"target_id": "targets.target_id"},
+      "fields": ["label", "mask", "status", "reason", "reader_1_vote_ref", "reader_2_vote_ref", "adjudication_ref"],
+      "constraint": "两票均合规且同为 0 或同为 1 时 mask 为 1。其余 mask 为 0 且 label 为 null，原判与裁决轨迹仍保留。"
+    },
+    "development_export": {
+      "pk": ["package_version", "target_id"],
+      "fields": ["group_id", "source_type", "split", "title", "section", "previous_same_section", "target_text", "next_same_section", "labels", "label_mask"],
+      "constraint": "split 限 train/dev/calibration。labels 和 label_mask 按 R/C/A/E 固定顺序，四种模型共用。"
+    },
+    "sealed_manifest": {
+      "pk": ["seal_version", "split", "target_id"],
+      "fk": {"target_id": "targets.target_id"},
+      "fields": ["group_id", "doc_id", "source_type", "target_input_sha256", "sampling_version", "reference_version"],
+      "constraint": "test_rep 与 test_challenge 分开封存。正文、ID 映射、参照和访问记录由保管侧控制。"
+    },
+    "custody_receipt": {
+      "pk": ["seal_version", "split"],
+      "fields": ["protocol_version", "reference_version", "sampling_version", "manifest_sha256", "reference_sha256", "sampling_sha256", "group_count", "blind_state", "independence_audit_status", "signed_at"]
+    },
+    "custody_access_log": {
+      "pk": ["access_id"],
+      "fields": ["seal_version", "split", "actor", "role", "authorized_purpose", "accessed_at", "artifact_sha256", "outcome"]
+    }
+  },
+  "blind_interfaces": {
+    "policy": "按接收方导出正向白名单，界面也只展示同一字段。未列字段、嵌套旁路数据和真实测试样例拒绝外发。题名和原文自带的体裁线索保留。",
+    "ai_reader": {
+      "phase": "冻结样本身份后，使用冻结提示分别独立判读",
+      "allow": ["blind_row_id", "target_text", "title", "section", "previous_same_section", "next_same_section"],
+      "boundary": "每个判读者仅见自己的随机行号和输入。保管侧保存行号映射与原答，禁止输入 URL、栏目、来源分类、抽样理由、用途、旧标、模型分数与另一位原判。"
+    },
+    "model_pre_freeze_development": {
+      "allow": ["package_version", "target_id", "group_id", "source_type", "split", "title", "section", "previous_same_section", "target_text", "next_same_section", "labels", "label_mask"],
+      "boundary": "只取 train/dev/calibration。测试接口可交字段字典和合成示例。任何真实测试行、身份映射、标签分布、评分与错例均留在保管侧。",
+      "interface_example_allow": ["schema_version", "field_names", "field_types", "synthetic_example"]
+    },
+    "astra_pre_unblind": {
+      "allow": ["protocol_version", "artifact_paths", "artifact_sha256", "non_test_group_counts", "non_test_reference_quality_by_source_dimension", "test_custody_receipt", "coverage_gaps", "independence_audit_status", "aggregate_conflict_counts", "non_test_boundary_cases", "precision_planning_summary", "decision_requests"],
+      "receipt_nested_allow": ["seal_version", "split", "protocol_version", "reference_version", "sampling_version", "manifest_sha256", "reference_sha256", "sampling_sha256", "group_count", "blind_state", "independence_audit_status", "signed_at"]
+    },
+    "custodian_inference_after_model_freeze": {
+      "allow": ["opaque_eval_id", "title", "section", "previous_same_section", "target_text", "next_same_section"],
+      "prediction_return_allow": ["opaque_eval_id", "model_condition", "seed", "scores_R_C_A_E", "scoring_status"],
+      "boundary": "仅保管侧或隔离环境使用真实无标测试输入。四维评分、所有预注册模型及种子同批输出并固定预测哈希，随后由保管方联结 AI 一致参照。"
+    },
+    "authorized_post_unblind_report": {
+      "allow": ["source_pair", "dimension", "cohort", "metric", "paired_difference", "interval", "coverage", "group_support", "abstention_counts", "sampling_weight_summary", "sensitivity_summary", "bias_notes", "selected_boundary_cases", "prediction_sha256", "reference_sha256"],
+      "boundary": "按协议交 Astra 汇总和需裁决边界案例。揭盲后的新调参、定义或工作点另立轮次及独立组。"
+    }
+  },
+  "historical_exclusion": {
+    "entries": [
+      {"path": "independent-evaluation-20261125/data/history_inventory.json", "access": "仅聚合元数据", "identity_available": "134 件入索引，含已核验角色的 95 件与 39 件补录早期资料。109 件有摘录指纹，38 件可做历史全文指纹比对。254 个仅发现链接另列风险。", "gap": "95 件中有 57 件缺本地可比全文。134 件中 29 件缺文号、18 件缺 SHA-256；历轮与其他数据的用途关联仍须核对。"},
+      {"path": "independent-evaluation-20261125/data/historical_exclusion.jsonl", "access": "仅查路径，摘要声明其字段及指纹", "identity_available": "索引声明提供文书 ID、规范 URL、题名、文号、日期、历史源组、哈希、出处和别名。", "declared_sha256": "6e3b71a8171c05a269a1bfa67d11cd8adcb6233252c857e854dd34e852e77165", "gap": "待在后续窗口校验文件及实际身份覆盖。"},
+      {"path": "下一阶段证据模型实验设计/分组隔离审计.json", "access": "仅聚合元数据", "identity_available": "95 件身份入口，历史身份索引所报角色为训练 57、退役诊断审计 7、校准 8、验证 23。", "gap": "历史审计所报 95 份正文曾匹配不等同本地可用于新比对的 38 份。按身份去重归并并保留用途。"},
+      {"path": "round13-20261125/data/fresh-locked/plan.json", "access": "仅聚合元数据", "identity_available": "10 个新组，计划另记录 15 个此前的先导排除组，待后续按身份核对应关系。", "gap": "本步未载入逐组身份或验证其与早期 23 段、其他使用记录的交叉。"},
+      {"path": "round14-20261125/data/locked/plan.json", "access": "仅聚合元数据", "identity_available": "49 个已锁组，363 段；计划另载先导 37 组、40 段。", "gap": "锁组与先导逐组身份和重合、更早已用文书及质检涉组的覆盖待比对，汇总数不相加。"},
+      {"paths": ["independent-evaluation-20261125/data/history_body_signatures.jsonl.gz", "independent-evaluation-20261125/data/history_target_hashes.jsonl.gz", "independent-evaluation-20261125/data/history_group_edges.jsonl"], "access": "仅查路径，先核历史索引声明", "identity_available": "可用非测试全文、摘录与旧分组证据的指纹入口。", "gap": "未复算内容。跨体裁改写、未留档版本和事件同源需补可审计证据。"}
+    ],
+    "pending_identity_batches": [
+      {"batch": "早期 23 段", "known": "科研协议与状态列明最低排除范围。", "needed": "非测试身份索引或由保管方给出段指纹、文书身份、旧组及历史用途对应，避免把验证角色的 23 组误作这 23 段。"},
+      {"batch": "R1–13 其他训练、开发、校准、退役审计、教学、旧评估、先导、质检及错例", "known": "历史索引只覆盖部分身份。", "needed": "为每批补文书／版本、段指纹、事件组和使用记录。历史人工材料限概念案例，保管方可提供身份摘要供冲突核查。"},
+      {"batch": "封存原 238 段", "known": "仅有历史索引所报整批清单指纹 1d035a10dfa0aedb5c9b023a7a6f2d970e28f29a5125c562ec26544e17d8f11a。", "needed": "请求盲指纹或只回传冲突标志的保管方比对。若采用独立证据，须证明新作品首发和原始事件晚于可验证的历史截止点，且排除重刊与修订。已索引作品最晚日期自身不足以证明原封存截止点。"}
+    ],
+    "eligibility_rule": "正式独立资格要求历史确证及未决冲突均为 0、六用途间组交集为 0，并附覆盖证据。身份不可核验则隔离，交 Astra 裁决或改用可证明独立的新组。"
+  },
+  "source_boundary_counterexamples": {
+    "P": {"synthetic": true, "case": "门户通知栏目发布活动回顾，标题含通知，正文只报道活动，没有正式发文依据。", "disposition": "若能核实为武汉市本级机关原创政务报道，登记 N；原发责任无法核实则排除。查文号或其他发文依据、署名和行文体例。"},
+    "S": {"synthetic": true, "case": "领导活动栏目报道会议，含几段某负责人指出或强调的摘句，页面没有官方全文或经核实的连续逐字实录。", "disposition": "核实原创责任后登记 N，保留发言主体和引语边界。有单独官方全文时另立 S 作品，并以会议证据连接同源组。"},
+    "N": {"synthetic": true, "case": "政务新闻栏目整篇转载已正式印发的预案，页面套了新闻标题。", "disposition": "追溯首发，核实为原文后归 P 并共用 work_id。有实质独立报道的稿件可另立 N 并与原政策并组。原发和体裁仍不明确则登记边界并排除。"}
+  },
+  "verification": {
+    "protocol_alignment": "已读 AGENTS.md、科研协议、当前状态与数据任务单，初始化以 R14-MS/1.0 为准。",
+    "deliverable_json": "已进行 UTF-8 JSON 解析、重复键与声明的历史入口路径校验。",
+    "historical_aggregates": "已核对历史索引、历史分组审计及 R13/R14 锁样计划的汇总元数据。",
+    "historical_identity_coverage_and_conflicts": "待实际比对。缺口已登记，未确认资格，未将未比对项记作零冲突。",
+    "frames_and_examples": "三类反例为合成的边界示例。真实纳入、排除、近边界样例与原发证据、共同年份和机关、栏目覆盖与缺档待非测试先导演证。",
+    "sampling_and_precision": "待冻结分层、两级概率、替补次序、组级重抽方式，并用先导评估 95% 区间半宽 0.15 的可达性。",
+    "annotation_and_blind_enforcement": "字段白名单已定义。双盲独立执行、证据偏移、逐维掩码、一致率及 κ 分母待先导验证；测试盲态回执待实物冻结。",
+    "restricted_material": "本步未读取测试正文、标签、分数或人工档，未采集网页、判读、训练或生成正式语料。"
+  }
+}
