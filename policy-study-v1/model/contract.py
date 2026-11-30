@@ -23,9 +23,8 @@ BLIND = frozenset((*TEXT, "opaque_eval_id"))
 # Closed R14 three-source protocol hash: explicitly rejected by single-source policy entry points.
 LEGACY_R14_PROTOCOL_HASH = "f0505d32152618c0ea2e2f3611c696513c4d0c09377a12bab69f5eb1b5534263"
 
-# Locked to None until Astra signs off the final coordination/policy-study-v1/protocol.md.
-# Formal audit/fit/combine/predict refuse execution while this remains None.
-LOCKED_PROTOCOL_HASH = None
+# POLICY-STUDY-01 binds the study design. A separate package decision authorizes fit.
+LOCKED_PROTOCOL_HASH = "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833"
 
 EPOCHS = 3
 BATCH_SIZE = 16

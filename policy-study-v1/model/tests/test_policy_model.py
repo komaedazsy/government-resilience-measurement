@@ -24,6 +24,7 @@ from windows import WindowBuilder
 
 
 ROOT = Path(__file__).resolve().parents[3]
+FINAL_PROTOCOL = ROOT / "coordination/policy-study-v1/protocol.md"
 DRAFT_PROTOCOL = ROOT / "coordination/policy-study-v1/protocol_draft.md"
 LEGACY_PROTOCOL = ROOT / "coordination/research_protocol.md"
 
@@ -72,7 +73,7 @@ class PolicyContractTests(unittest.TestCase):
         self.assertEqual(ARMS, ("B", "M", "S-rank", "S-bce"))
         self.assertEqual(SEEDS, (13, 29, 47))
         self.assertEqual(EXPECTED_FITS, 12)
-        self.assertIsNone(contract.LOCKED_PROTOCOL_HASH)
+        self.assertEqual(contract.LOCKED_PROTOCOL_HASH, sha256(FINAL_PROTOCOL))
 
     def test_draft_anchors_match_v132_and_formal_guards_refuse_draft_and_legacy(self):
         draft_anchors = load_anchors(DRAFT_PROTOCOL, allow_draft=True)
@@ -87,8 +88,8 @@ class PolicyContractTests(unittest.TestCase):
                 legacy_anchors[heading.strip()[0]] = text.strip()
         self.assertEqual(draft_anchors, legacy_anchors)
 
-        # Formal load must refuse unlocked global state.
-        with self.assertRaisesRegex(ValueError, "not yet locked"):
+        self.assertEqual(load_anchors(FINAL_PROTOCOL), legacy_anchors)
+        with self.assertRaisesRegex(ValueError, "fingerprint mismatch"):
             load_anchors(DRAFT_PROTOCOL)
 
         # Formal load must refuse draft header even if hash matches.
@@ -171,8 +172,8 @@ class PolicyRefusalAndBaseTests(unittest.TestCase):
                              decision_id="POLICY-STUDY-01", source="P", arm="B", seed=13,
                              out=root / "runs", expected_protocol_hash=proto_hash)
 
-            # Default unlocked global hash refuses immediately.
-            with self.assertRaisesRegex(ValueError, "not yet locked"):
+            # An audit receipt tied to another protocol cannot be used for this study.
+            with self.assertRaisesRegex(ValueError, "incompatible"):
                 policy_run.audited_receipt(audit_path)
 
             # Tampered JSONL fails SHA-256 before JSON parsing.

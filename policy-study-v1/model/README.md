@@ -1,6 +1,6 @@
 # 固定政策公文研究单来源模型工程（POLICY-STUDY/1.0）
 
-本目录为第 4 步单来源政策公文研究的独立模型工程包，对应[方案草案](../../coordination/policy-study-v1/protocol_draft.md)与[交接文件](../../coordination/antigravity_handoff.md)。旧第 14 轮三来源工程 [round14-multisource/model](../../round14-multisource/model/README.md) 保持原样冻结可复算。
+本目录为第 4 步单来源政策公文研究的独立模型工程包，对应[审定协议](../../coordination/policy-study-v1/protocol.md)与[交接文件](../../coordination/antigravity_handoff.md)。旧第 14 轮三来源工程 [round14-multisource/model](../../round14-multisource/model/README.md) 保持原样冻结可复算。
 
 ## 与旧 R14 三来源工程的核心区别
 
@@ -8,16 +8,13 @@
 |---|---|---|
 | 来源集合 `SOURCES` | `("P", "S", "N")` | `("P",)`（拒绝 S/N 行或虚构填充） |
 | 正式拟合数 | 3 × 4 × 3 = 36 | **1 × 4 × 3 = 12**（`B` / `M` / `S-rank` / `S-bce` × 种子 `13 / 29 / 47`） |
-| 协议指纹锁 | 旧 R14 协议 SHA-256 | `LOCKED_PROTOCOL_HASH = None`（显式拒绝旧 R14 协议及旧 `R14-MS-*` 放行号；须待 Astra 签发定稿 `protocol.md` 后填入定稿 SHA-256） |
+| 协议指纹锁 | 旧 R14 协议 SHA-256 | `LOCKED_PROTOCOL_HASH` 已绑定 POLICY-STUDY-01 审定的协议；训练另须开发包专属许可 |
 | 审计回执要求 | 含跨源 `verified_matching` | 改为 `verified_single_source_policy`、`verified_attachment_audit`，并绑定 `custodian_isolation_receipt_sha256` 与 `independent_test_seal_receipt_sha256` |
 | 宏 AP 口径 | 3 来源 × 4 维（12 格） | `policy_macro_ap` 严格 4 维 `{R, C, A, E}` 分母 + `policy_macro_ap_summary` 显式列出 NA 维度 |
 
-## Astra 签发定稿协议后的解锁步骤（仅改 1 行）
+## 当前执行边界
 
-1. 将 Astra 审定定稿写入 `coordination/policy-study-v1/protocol.md` 并计算其 SHA-256；
-2. 将该 64 位 SHA-256 填入 [contract.py](contract.py) 的 `LOCKED_PROTOCOL_HASH`；
-3. 生成本目录 `SHA256SUMS` 并提交 GitHub 备份；
-4. Astra 在 [decision_log.md](../../coordination/decision_log.md) 以新决定编号（非 `R14-MS-*`）同时绑定定稿协议哈希、开发包版本与完整开发包 SHA-256 签发“正式训练放行”。
+[POLICY-STUDY-01](../../coordination/decision_log.md#policy-study-01) 已锁定协议，正式开发包及隔离、封存回执待交付。取得开发包后先用下列 `audit` 入口生成实物预检。正文中的拟合与推理命令供各自获准后使用，执行时替换为绑定实物的真实决定编号。
 
 ---
 

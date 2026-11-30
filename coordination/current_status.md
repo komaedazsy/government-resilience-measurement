@@ -1,6 +1,6 @@
 # 第 14 轮多来源研究状态
 
-更新于 2026-11-30。**后续执行转交 Antigravity，入口见[研究进度与训练交接](antigravity_handoff.md)。** Astra 已核对固定公文来源预审，现阶段可复现工程、补充隔离与附件凭据。独立资格为 0，正式配额和训练许可待定。[预审签收决定](decision_log.md#policy-handoff)
+更新于 2026-11-30。**公文单来源协议 POLICY-STUDY/1.0 已定稿，正式训练暂缓。** 最新可核独立资格为 0，正式配额、锁定开发包及配套审计和封存回执尚待交付。Antigravity 可按定稿准备开发包与实物预检。[协议](policy-study-v1/protocol.md) · [科研决定 POLICY-STUDY-01](decision_log.md#policy-study-01) · [保管方需求](policy-study-v1/custodian_request.md)
 
 第 14 轮三来源方案已结项。2025 年唯一共同层无法分配互斥实验用途，2026 年已查栏目无共同层，2024 年未触发全年扩框。原三来源实验未进入正式训练或独立评分。[两年审查结论](round14/frame_feasibility.md) · [结项决定](decision_log.md#r14-ms-09)
 
