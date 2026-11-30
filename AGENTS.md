@@ -19,6 +19,8 @@
 
 ## 科研分工
 
+- 2026-11-30 起，后续执行者 Antigravity 先读[研究进度与训练交接](coordination/antigravity_handoff.md)。第 14 轮三来源方案已结项。以下 Sol 分工说明已有产物的来源，当前任务和授权以最新科研决定为准。
+
 - 新窗口先读[当前状态](coordination/current_status.md)、[冻结科研协议](coordination/research_protocol.md)和[正式决策日志](coordination/decision_log.md)。S1 细化发布会答复的来源边界，R14-MS-05 规定当前工程与正式训练各自的授权。Astra 维护这三份文件，负责理论、对照设计、效度审查和放行。
 - 数据 Sol 从[数据工程任务单](coordination/task_data.md)接续采集、AI 判读、整组隔离、开发包交付与盲测保管。模型 Sol 从[模型工程任务单](coordination/task_training.md)接续 MacBERT、CoSENT、合成测试与流水线。模型工程可立即开展，正式训练须绑定已通过审计的数据版本、SHA-256 和 Astra 放行决定。
 - 两份当前任务单引用 `coordination/round14/` 下的冻结规格、字段契约与实验矩阵。早期任务单中的“第 0 步”和协议中首次锁定时的静态准备范围是初始化阶段记录。根目录的 `decision_log.md` 为正式日志的兼容路径，现有训练入口也能读到同一决定。

@@ -1,0 +1,329 @@
+{
+  "admitted_rows": 105,
+  "attachment_pointer_coverage": 90,
+  "cross_year_pair_outcomes": {
+    "distinct_events_shared_text": 2
+  },
+  "document_body_coverage": 105,
+  "document_kind_rule": "以发文题名的外层文种及政府令文号分类，印发通知及附载实质文件按一个作品计。",
+  "history": {
+    "comparable_legacy_shingle_documents": 38,
+    "comparison_identity_records": 208,
+    "events_reconfirmed_with_historical_exact_identity_and_recorded_use": 49,
+    "historical_identities_with_paragraph_digests": 119,
+    "holdout_cutoff_and_last_event_certified": false,
+    "known_archived_rows": {
+      "archived_development_side": 51,
+      "archived_unresolved": 1
+    },
+    "local_receipt_search": {
+      "interpretation": "Archive directory-name screening provides no candidate-bound receipt.",
+      "members_extracted": 0,
+      "named_metadata_artifacts_in_archive_directories": [
+        {
+          "archive": "round12-local-20261125.zip",
+          "directory_entries": 65,
+          "name_signals_for_blind_artifacts": 0
+        },
+        {
+          "archive": "round12-followup-20261125.zip",
+          "directory_entries": 75,
+          "name_signals_for_blind_artifacts": 0
+        },
+        {
+          "archive": "round13-20261125-reproducibility.zip",
+          "directory_entries": 137,
+          "name_signals_for_blind_artifacts": 0
+        },
+        {
+          "archive": "independent-evaluation-20261125.zip",
+          "directory_entries": 132,
+          "name_signals_for_blind_artifacts": 0
+        }
+      ]
+    },
+    "manifest_reporting_sources_agree": 3,
+    "original_238_candidate_bound_receipt": false,
+    "original_238_identity_artifact_available": false,
+    "original_238_manifest_fingerprint_reported": "1d035a10dfa0aedb5c9b023a7a6f2d970e28f29a5125c562ec26544e17d8f11a",
+    "original_238_payload_read": false,
+    "prestudy_custody_candidate_identity_index_rows": 53,
+    "prestudy_custody_candidate_identity_index_sha256": "b1916f9f045f96614d6159eee74e7fedaf9a1bdf8c3f654512cecd1cc674e1a6",
+    "r04_r11_missing_comparable_bodies": 57,
+    "same_normalization_full_body_digests": 48,
+    "verified_238_eligibility": 0
+  },
+  "history_pair_outcomes": {
+    "confirmed_use": 49,
+    "unresolved": 10
+  },
+  "known_groups": 105,
+  "known_works": 105,
+  "other_carrier_cross_year_count": 0,
+  "other_carriers_match_count": 1,
+  "pair_outcomes": {
+    "distinct_event": 12,
+    "distinct_events_shared_text": 2
+  },
+  "private_relationship_decisions_fingerprint": null,
+  "purpose_capacity": {
+    "actual_assignments": {
+      "calibration": 0,
+      "challenge_test": 0,
+      "fixed_development": 0,
+      "news_secondary": 0,
+      "representative_test": 0,
+      "training": 0
+    },
+    "conditional_joint_constraints": {
+      "calibration_plus_representative_plus_challenge": 52,
+      "training_plus_fixed_development": 50
+    },
+    "conditional_single_purpose_ceiling": {
+      "calibration": 52,
+      "challenge_test": 52,
+      "fixed_development": 50,
+      "news_secondary": null,
+      "representative_test": 52,
+      "training": 50
+    },
+    "definition": "Each confirmed same event and highly overlapping or unresolved text relationship has at most one purpose. The ceilings assume downstream eligibility proof, annotation and release; there is no allocation.",
+    "development_side_ceiling": 50,
+    "known_certified_independent_now": 0,
+    "news_secondary": {
+      "certified_independent_now": 0,
+      "cross_year_work_performed_here": false,
+      "previous_annual_no_known_conflict_events": {
+        "2025": 193,
+        "2026": 47
+      }
+    },
+    "pending_collision_blocks": 1,
+    "purpose_blocks": 103,
+    "still_possible_if_assuming_minimum_one_for_each_other_use": {
+      "calibration": 50,
+      "challenge_test": 50,
+      "fixed_development": 49,
+      "representative_test": 50,
+      "training": 49
+    },
+    "unproven_independent_ceiling": 52
+  },
+  "snapshot_inputs_count": 144,
+  "snapshot_inputs_fingerprint": "90988db326b9ce952dd3692427e916f42f3017e244f1d5501bd81bdc3cbabbc0",
+  "state_rows": {
+    "confirmed_development_side": 51,
+    "no_known_collision": 53,
+    "pending_collision": 1
+  },
+  "states_on_groups": {
+    "confirmed_development_side": 51,
+    "no_known_collision": 53,
+    "pending_collision": 1
+  },
+  "strata": [
+    {
+      "document_kind": "决定",
+      "events": 2,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 2,
+      "state_counts": {
+        "no_known_collision": 2
+      },
+      "works": 2,
+      "year": "2025"
+    },
+    {
+      "document_kind": "意见",
+      "events": 1,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 1,
+      "state_counts": {
+        "confirmed_development_side": 1
+      },
+      "works": 1,
+      "year": "2025"
+    },
+    {
+      "document_kind": "通告",
+      "events": 1,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 1,
+      "state_counts": {
+        "confirmed_development_side": 1
+      },
+      "works": 1,
+      "year": "2025"
+    },
+    {
+      "document_kind": "通知",
+      "events": 17,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 17,
+      "state_counts": {
+        "confirmed_development_side": 13,
+        "no_known_collision": 4
+      },
+      "works": 17,
+      "year": "2025"
+    },
+    {
+      "document_kind": "通知",
+      "events": 23,
+      "issuer": "武汉市人民政府办公厅",
+      "purpose_blocks_within_cell": 23,
+      "state_counts": {
+        "confirmed_development_side": 10,
+        "no_known_collision": 13
+      },
+      "works": 23,
+      "year": "2025"
+    },
+    {
+      "document_kind": "通知",
+      "events": 1,
+      "issuer": "武汉市人民政府口岸办公室",
+      "purpose_blocks_within_cell": 1,
+      "state_counts": {
+        "no_known_collision": 1
+      },
+      "works": 1,
+      "year": "2025"
+    },
+    {
+      "document_kind": "通告",
+      "events": 3,
+      "issuer": "武汉市民政局",
+      "purpose_blocks_within_cell": 3,
+      "state_counts": {
+        "no_known_collision": 3
+      },
+      "works": 3,
+      "year": "2025"
+    },
+    {
+      "document_kind": "通告",
+      "events": 1,
+      "issuer": "武汉市交通运输局",
+      "purpose_blocks_within_cell": 1,
+      "state_counts": {
+        "no_known_collision": 1
+      },
+      "works": 1,
+      "year": "2026"
+    },
+    {
+      "document_kind": "决定",
+      "events": 2,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 2,
+      "state_counts": {
+        "confirmed_development_side": 1,
+        "pending_collision": 1
+      },
+      "works": 2,
+      "year": "2026"
+    },
+    {
+      "document_kind": "意见",
+      "events": 2,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 2,
+      "state_counts": {
+        "confirmed_development_side": 2
+      },
+      "works": 2,
+      "year": "2026"
+    },
+    {
+      "document_kind": "政府令",
+      "events": 6,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 6,
+      "state_counts": {
+        "confirmed_development_side": 1,
+        "no_known_collision": 5
+      },
+      "works": 6,
+      "year": "2026"
+    },
+    {
+      "document_kind": "通告",
+      "events": 4,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 4,
+      "state_counts": {
+        "confirmed_development_side": 4
+      },
+      "works": 4,
+      "year": "2026"
+    },
+    {
+      "document_kind": "通知",
+      "events": 15,
+      "issuer": "武汉市人民政府",
+      "purpose_blocks_within_cell": 15,
+      "state_counts": {
+        "confirmed_development_side": 12,
+        "no_known_collision": 3
+      },
+      "works": 15,
+      "year": "2026"
+    },
+    {
+      "document_kind": "通知",
+      "events": 19,
+      "issuer": "武汉市人民政府办公厅",
+      "purpose_blocks_within_cell": 19,
+      "state_counts": {
+        "confirmed_development_side": 6,
+        "no_known_collision": 13
+      },
+      "works": 19,
+      "year": "2026"
+    },
+    {
+      "document_kind": "通知",
+      "events": 1,
+      "issuer": "武汉市文化和旅游局",
+      "purpose_blocks_within_cell": 1,
+      "state_counts": {
+        "no_known_collision": 1
+      },
+      "works": 1,
+      "year": "2026"
+    },
+    {
+      "document_kind": "通告",
+      "events": 7,
+      "issuer": "武汉市民政局",
+      "purpose_blocks_within_cell": 7,
+      "state_counts": {
+        "no_known_collision": 7
+      },
+      "works": 7,
+      "year": "2026"
+    }
+  ],
+  "verified_archived_attachment_coverage": 9,
+  "version": "POLICY-PRESTUDY/0.1",
+  "years": {
+    "2025": {
+      "events": 48,
+      "states": {
+        "confirmed_development_side": 25,
+        "no_known_collision": 23
+      },
+      "works": 48
+    },
+    "2026": {
+      "events": 57,
+      "states": {
+        "confirmed_development_side": 26,
+        "no_known_collision": 30,
+        "pending_collision": 1
+      },
+      "works": 57
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "baseline_reuse_manifest_sha256": "9ed47346cf5a38d1a82724a42d3cb66ac22ea99905a32ba47fbb9a0920f1119d",
+  "counts_by_origin": {
+    "reused": 13,
+    "supplemental": 24
+  },
+  "development_event_count": 12,
+  "development_purpose_block_count": 11,
+  "development_strata": [
+    {
+      "events": 1,
+      "genre": "通告",
+      "issuer": "武汉市人民政府",
+      "year": "2025"
+    },
+    {
+      "events": 1,
+      "genre": "通知",
+      "issuer": "武汉市人民政府",
+      "year": "2025"
+    },
+    {
+      "events": 3,
+      "genre": "通知",
+      "issuer": "武汉市人民政府办公厅",
+      "year": "2025"
+    },
+    {
+      "events": 1,
+      "genre": "通告",
+      "issuer": "武汉市人民政府",
+      "year": "2026"
+    },
+    {
+      "events": 4,
+      "genre": "通知",
+      "issuer": "武汉市人民政府",
+      "year": "2026"
+    },
+    {
+      "events": 2,
+      "genre": "通知",
+      "issuer": "武汉市人民政府办公厅",
+      "year": "2026"
+    }
+  ],
+  "development_window_count": 37,
+  "dimensions": {
+    "A": {
+      "exclusive_group_classes": {
+        "negative": 7,
+        "pending": 1,
+        "positive": 4
+      },
+      "groups_with_consensus_zero": 12,
+      "groups_with_pending_window": 1,
+      "largest_positive_group_share": 0.4,
+      "largest_positive_group_window_count": 2,
+      "largest_positive_purpose_block_share": 0.4,
+      "pending_window_reasons": {
+        "disagreement": 1
+      },
+      "windows": {
+        "negative": 31,
+        "pending": 1,
+        "positive": 5
+      }
+    },
+    "C": {
+      "exclusive_group_classes": {
+        "negative": 9,
+        "pending": 1,
+        "positive": 2
+      },
+      "groups_with_consensus_zero": 12,
+      "groups_with_pending_window": 1,
+      "largest_positive_group_share": 0.8,
+      "largest_positive_group_window_count": 4,
+      "largest_positive_purpose_block_share": 0.8,
+      "pending_window_reasons": {
+        "disagreement": 1
+      },
+      "windows": {
+        "negative": 31,
+        "pending": 1,
+        "positive": 5
+      }
+    },
+    "E": {
+      "exclusive_group_classes": {
+        "negative": 9,
+        "pending": 0,
+        "positive": 3
+      },
+      "groups_with_consensus_zero": 10,
+      "groups_with_pending_window": 0,
+      "largest_positive_group_share": 0.42857143,
+      "largest_positive_group_window_count": 3,
+      "largest_positive_purpose_block_share": 0.85714286,
+      "pending_window_reasons": {},
+      "windows": {
+        "negative": 30,
+        "pending": 0,
+        "positive": 7
+      }
+    },
+    "R": {
+      "exclusive_group_classes": {
+        "negative": 6,
+        "pending": 1,
+        "positive": 5
+      },
+      "groups_with_consensus_zero": 9,
+      "groups_with_pending_window": 1,
+      "largest_positive_group_share": 0.21428571,
+      "largest_positive_group_window_count": 3,
+      "largest_positive_purpose_block_share": 0.42857143,
+      "pending_window_reasons": {
+        "disagreement": 1
+      },
+      "windows": {
+        "negative": 22,
+        "pending": 1,
+        "positive": 14
+      }
+    }
+  },
+  "family_overlap": "Two separate GPT sessions and model versions",
+  "old_published_dual_governance_prompt_sha256": "18805d9753e411d47f774393aeb69ddcbc648122cd48b1534199e48eec8de2e8",
+  "reviewer_pair": [
+    "gpt-6.2-sol",
+    "gpt-6.2-astra"
+  ],
+  "reviewer_provenance": [
+    {
+      "distinct_sessions_per_reviewer": [
+        5,
+        5
+      ],
+      "subset": "reused",
+      "traceable_complete_window_pairs": 13
+    },
+    {
+      "distinct_sessions_per_reviewer": [
+        6,
+        6
+      ],
+      "subset": "supplemental",
+      "traceable_complete_window_pairs": 24
+    }
+  ],
+  "selection_fingerprint": "ef3559af6b9257bdc925f1a50516c2a3c03c35e79c309901c10bac2a9f624782",
+  "validated_development_judgments_fingerprint": "458a7e10f22e881f762de5545b718fdfbda91e5d79d12420df04bb7819558eb2",
+  "version": "POLICY-PRESTUDY/0.1"
+}
