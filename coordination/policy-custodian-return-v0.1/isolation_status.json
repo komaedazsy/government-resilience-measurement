@@ -1,0 +1,8 @@
+{
+  "receipt_file": "isolation_receipt.json",
+  "receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "receipt_version": "POLICY-STUDY-CUSTODY-ISOLATION/0.2",
+  "sealed_target_payload_opened": false,
+  "status": "source_level_blind_comparison_complete",
+  "verified_candidate_purpose_units": 52
+}

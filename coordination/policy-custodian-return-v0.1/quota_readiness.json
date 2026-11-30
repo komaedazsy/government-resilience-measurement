@@ -1,0 +1,65 @@
+{
+  "attachment_summary_sha256": "1fc93e4b2d3fca8ba8a230df9552536116ac8715bf718eff0aa3739dc703036b",
+  "blind_historical_isolation_clear_at_verified_source_scope": 52,
+  "development_diagnostic_groups": 11,
+  "development_dimensions_by_purpose_unit": {
+    "A": {
+      "negative": 6,
+      "pending": 1,
+      "positive": 4
+    },
+    "C": {
+      "negative": 8,
+      "pending": 1,
+      "positive": 2
+    },
+    "E": {
+      "negative": 9,
+      "positive": 2
+    },
+    "R": {
+      "negative": 6,
+      "pending": 1,
+      "positive": 4
+    }
+  },
+  "formal_assignments": {
+    "calibration": 0,
+    "challenge_test": 0,
+    "dev": 0,
+    "representative_test": 0,
+    "train": 0
+  },
+  "formal_quotas_approved": false,
+  "ideal_binomial_at_50pct_minimum_effective_denom_for_0_15_halfwidth": 39,
+  "illustrative_allocations_for_astra": [
+    {
+      "calibration": 8,
+      "challenge_test": 4,
+      "dev": 11,
+      "representative_max_denom_ideal_wilson_halfwidth_at_50pct": 0.148005,
+      "representative_test": 40,
+      "scope": "includes_restricted_verified_text_scopes",
+      "train": 38
+    },
+    {
+      "calibration": 8,
+      "challenge_test": 4,
+      "dev": 11,
+      "representative_max_denom_ideal_wilson_halfwidth_at_50pct": 0.176462,
+      "representative_test": 27,
+      "scope": "at_least_one_full_scope_work_per_unit",
+      "train": 38
+    }
+  ],
+  "independent_pool_scope": {
+    "at_least_one_full_scope_work": 39,
+    "verified_text_scope_only": 13
+  },
+  "interpretation": "These are count-only proposals. The ideal Wilson yardstick assumes one independent Bernoulli observation per denominator unit and no weighting. The observed nonrandom development data are used for a sparsity warning, not for estimating test positives or guaranteeing calibration support.",
+  "isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "protocol_sha256": "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833",
+  "representative_and_challenge_reference_labels_opened": false,
+  "unresolved": "Propose only conditional structural allocations. Astra must approve the scope, sampling rules, realized calibration feasibility and quotas before any data roles are assigned or packages are locked.",
+  "version": "POLICY-STUDY-QUOTA-READINESS/0.1"
+}

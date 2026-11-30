@@ -1,0 +1,236 @@
+{
+  "audit_date": "2026-11-30",
+  "capacity": {
+    "actual_allocations": {
+      "calibration": 0,
+      "challenge_test": 0,
+      "dev": 0,
+      "representative_test": 0,
+      "train": 0
+    },
+    "allocation_strata": [
+      {
+        "document_kind": "决定",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "unproven_independent_capacity_ceiling": 2
+        },
+        "year": "2025"
+      },
+      {
+        "document_kind": "意见",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 1
+        },
+        "year": "2025"
+      },
+      {
+        "document_kind": "通告",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 1
+        },
+        "year": "2025"
+      },
+      {
+        "document_kind": "通知",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 23,
+          "unproven_independent_capacity_ceiling": 17
+        },
+        "year": "2025"
+      },
+      {
+        "document_kind": "通告",
+        "issuer_level": "市级部门",
+        "pools": {
+          "unproven_independent_capacity_ceiling": 3
+        },
+        "year": "2025"
+      },
+      {
+        "document_kind": "通知",
+        "issuer_level": "市级部门",
+        "pools": {
+          "unproven_independent_capacity_ceiling": 1
+        },
+        "year": "2025"
+      },
+      {
+        "document_kind": "决定",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "unresolved_isolated": 1
+        },
+        "year": "2026"
+      },
+      {
+        "document_kind": "意见",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 2
+        },
+        "year": "2026"
+      },
+      {
+        "document_kind": "政府令",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 1,
+          "unproven_independent_capacity_ceiling": 5
+        },
+        "year": "2026"
+      },
+      {
+        "document_kind": "通告",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 3
+        },
+        "year": "2026"
+      },
+      {
+        "document_kind": "通知",
+        "issuer_level": "市政府／办公厅",
+        "pools": {
+          "development_capacity_ceiling": 18,
+          "unproven_independent_capacity_ceiling": 15
+        },
+        "year": "2026"
+      },
+      {
+        "document_kind": "通告",
+        "issuer_level": "市级部门",
+        "pools": {
+          "unproven_independent_capacity_ceiling": 8
+        },
+        "year": "2026"
+      },
+      {
+        "document_kind": "通知",
+        "issuer_level": "市级部门",
+        "pools": {
+          "unproven_independent_capacity_ceiling": 1
+        },
+        "year": "2026"
+      }
+    ],
+    "certified_independent_units_from_attachment_audit_alone": 0,
+    "cross_year_overlap_pairs": 1,
+    "evidence_scope_by_pool": {
+      "development_capacity_ceiling": {
+        "at_least_one_full_scope_work": 31,
+        "verified_text_scope_only": 18
+      },
+      "unproven_independent_capacity_ceiling": {
+        "at_least_one_full_scope_work": 39,
+        "verified_text_scope_only": 13
+      },
+      "unresolved_isolated": {
+        "verified_text_scope_only": 1
+      }
+    },
+    "group_fingerprint": "3a3dc96e68e7d73ad4b9f84526f174d72869eafc64b8ab68a2d0df699e52fe74",
+    "grouping_component_total": 102,
+    "new_cross_precheck_component_overlap_pairs": 1,
+    "observed_text_or_attachment_overlap_pairs": 2,
+    "original_event_works": 105,
+    "pools": {
+      "development_capacity_ceiling": 49,
+      "unproven_independent_capacity_ceiling": 52,
+      "unresolved_isolated": 1
+    },
+    "unverified_ocr_new_cross_unit_review_pairs": 1
+  },
+  "capture": {
+    "error_dispositions": {
+      "inline_images": {},
+      "pdf": {
+        "301": 1
+      }
+    },
+    "inline_image_pointers": {
+      "official_image": 184
+    },
+    "official_images_ocr_processed": 184,
+    "pdf_pages_read": 1057,
+    "pdf_pointers": {
+      "pdf_pages_extracted": 80,
+      "unretrieved": 1
+    },
+    "sparse_pdf_pages_rendered": 15
+  },
+  "image_capture_manifest_sha256": "31514b2671dbf650a42d1c19b9bee1c5dd0ce54f7aef1e5bcb48200bb0a3f459",
+  "original_238_conclusion": "The source-level blind-comparison result is recorded in isolation_receipt.json.",
+  "original_81": {
+    "attachment_role_counts": {
+      "image_ancillary_template_or_map": 1,
+      "image_no_verified_operative_text": 3,
+      "image_repeats_verified_text": 59,
+      "image_scope_unresolved": 45,
+      "official_image_substantive_pending_transcription": 76,
+      "pdf_scope_unresolved": 1,
+      "substantive_pdf_content": 79
+    },
+    "dispositions": {
+      "exclude_shell_or_unverifiable": 1,
+      "substantive_attachment_incorporated": 50,
+      "verified_text_only_exclude_unverified_attachments": 30
+    },
+    "documents": 81,
+    "documents_with_at_least_one_verified_pdf": 79,
+    "documents_with_substantive_pdf": 79,
+    "each_year": {
+      "2025": {
+        "substantive_attachment_incorporated": 29,
+        "verified_text_only_exclude_unverified_attachments": 13
+      },
+      "2026": {
+        "exclude_shell_or_unverifiable": 1,
+        "substantive_attachment_incorporated": 21,
+        "verified_text_only_exclude_unverified_attachments": 17
+      }
+    }
+  },
+  "pdf_capture_manifest_sha256": "19df2e90195b0bbe9003a1be91352d97011f5cb7297f52df6f935bdad470845b",
+  "private_item_audit_sha256": "c69da0884896f227fca2f5fc8e5493f0dd2710d37f0549893d31a54ebca1cbe6",
+  "version": "POLICY-STUDY-ATTACHMENTS/0.1",
+  "whole_frame": {
+    "attachment_role_counts": {
+      "checked_map_attachment": 3,
+      "image_ancillary_template_or_map": 1,
+      "image_no_verified_operative_text": 3,
+      "image_repeats_verified_text": 59,
+      "image_scope_unresolved": 45,
+      "official_image_substantive_pending_transcription": 76,
+      "pdf_scope_unresolved": 1,
+      "previously_verified_scan": 8,
+      "substantive_pdf_content": 84
+    },
+    "dispositions": {
+      "exclude_shell_or_unverifiable": 1,
+      "substantive_attachment_incorporated": 53,
+      "verified_body_no_registered_attachment": 14,
+      "verified_body_pdf_or_ancillary": 4,
+      "verified_text_only_exclude_unverified_attachments": 33
+    },
+    "documents": 105,
+    "documents_with_at_least_one_verified_pdf": 84,
+    "documents_with_substantive_pdf": 84,
+    "each_year": {
+      "2025": {
+        "substantive_attachment_incorporated": 31,
+        "verified_body_pdf_or_ancillary": 4,
+        "verified_text_only_exclude_unverified_attachments": 13
+      },
+      "2026": {
+        "exclude_shell_or_unverifiable": 1,
+        "substantive_attachment_incorporated": 22,
+        "verified_body_no_registered_attachment": 14,
+        "verified_text_only_exclude_unverified_attachments": 20
+      }
+    }
+  }
+}

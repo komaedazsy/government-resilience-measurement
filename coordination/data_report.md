@@ -1,6 +1,10 @@
 # 第 14 轮三来源数据报告
 
-更新于 2026-11-29 · R14-MS/1.0 + S1
+更新于 2026-11-30
+
+## 固定公文研究保管方回传
+
+2026-11-30 · POLICY-STUDY-CUSTODY/0.2。原 238 段来源盲查通过 52 个用途单元，确证覆盖全部 13 件历史来源及 238 个段落所涉来源，目标段继续封存。81 件附件核查中，50 件纳入实质条款，30 件限用已核文本，1 件排除。整框复算为 102 个互斥用途单元，开发侧 49、独立侧 52、未决 1。配额方案已备妥供 Astra 审定，实际分配为 0，锁定开发包和独立测试封存仍待审批。清单 SHA-256 为 096b3dc15fa87c994825214faa458ac58a4cc79c30b43f4dd316d1dd4dfbaf2b。[保管方回传](policy-custodian-return-v0.1/review.md) · [盲比对回执](policy-custodian-return-v0.1/isolation_receipt.json) · [校验清单](policy-custodian-return-v0.1/SHA256SUMS)
 
 ## 固定政策公文来源可行性预审
 

@@ -1,0 +1,19 @@
+{
+  "authenticated_independent_units": 52,
+  "custodian_isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "decision_id": "POLICY-STUDY-01",
+  "final_group_quotas": null,
+  "formal_training_authorized": false,
+  "independence_evidence_scope": "13份已指纹核对的旧留出官方来源正文，加既有历史身份审查；按候选已核可用文本范围。",
+  "independent_test_seal_receipt_sha256": null,
+  "locked_package_sha256": null,
+  "locked_train_dev_calibration_jsonl": null,
+  "protocol_sha256": "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833",
+  "protocol_version": "POLICY-STUDY/1.0",
+  "quota_authorized": false,
+  "quota_proposal_file": "quota_readiness.json",
+  "reason": "来源隔离核查已回传；实际配额、抽样范围及封存待审。代表性精度与校准支持尚不足以承诺。",
+  "status_version": "POLICY-STUDY-PACKAGE-STATUS/0.1",
+  "training_package_audit_receipt_sha256": null,
+  "verified_group_isolation": false
+}

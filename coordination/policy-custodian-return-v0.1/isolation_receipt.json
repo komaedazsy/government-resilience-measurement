@@ -1,0 +1,65 @@
+{
+  "archive_lineage": {
+    "archived_original_test_groups": 4,
+    "archived_supplement_groups": 9,
+    "original_frozen_sampling_cap_per_document": 35,
+    "recorded_membership_recipe_sha256": "b3ec5b274824253f6e4442b58eb130bc161738416219449e6deb4bc582813130",
+    "release_asset_sha256": "985158b4430a4d7f9c73acec5d34018eba320fac8b3462800cbe6a26821ec03c",
+    "release_file_index_sha256": "b275b54b5fb6b096321ada6b5f4a4c4506ff64207b39584bc2064f30b706e462",
+    "sealed_units_metadata_sha256": "bdbe3b9aeec51d399e3b689bc1b0374308e816c7df6ebdda98d917d9bc7e3c92",
+    "test_source_body_versions_verified": 13
+  },
+  "candidate_event_identity_rows": 53,
+  "candidate_identity_index_sha256": "b1916f9f045f96614d6159eee74e7fedaf9a1bdf8c3f654512cecd1cc674e1a6",
+  "candidate_pool_after_combined_historical_review": {
+    "cleared_independent": 52,
+    "confirmed_collision_to_dev": 0,
+    "unresolved_isolated": 0
+  },
+  "comparison_artifacts": {
+    "attachment_scope_audit_sha256": "c69da0884896f227fca2f5fc8e5493f0dd2710d37f0549893d31a54ebca1cbe6",
+    "combined_history_dispositions_sha256": "4ee76069fa3a5276b160c407d985350b88b59c2443a7d3a0ff41513a9a727b2b",
+    "extended_legacy_comparison_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post_attachment_components_sha256": "3a3dc96e68e7d73ad4b9f84526f174d72869eafc64b8ab68a2d0df699e52fe74",
+    "private_component_dispositions_sha256": "4ee76069fa3a5276b160c407d985350b88b59c2443a7d3a0ff41513a9a727b2b",
+    "private_link_ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "comparison_executed": true,
+  "conflict_disposition": "原238段只按确证来源文书整件哈希及身份盲查。身份确证冲突限开发，只有标题、段落或近重复提示的组件隔离。独立用途另据实质附件范围、其余历史暴露、复核和已核定配额。",
+  "evidence_link_count": 0,
+  "known_208_legacy_annex_followup_links": 0,
+  "matching_rule_version": "POLICY-STUDY-HOLDOUT-SOURCE/0.1",
+  "original_238_coverage": {
+    "document_number_available_original_112_source_documents": 1,
+    "document_number_available_supplement_126_rows": 126,
+    "document_number_covered_rows_bound_without_opening_targets": [
+      133,
+      161
+    ],
+    "full_exact_source_body_rows_represented": 238,
+    "paragraph_fingerprints_basis": "full public source documents, not sealed target paragraphs",
+    "source_documents_total": 13,
+    "source_documents_with_document_numbers": 10,
+    "source_identity_rows_represented_by_verified_roster": 238,
+    "source_url_rows_represented": 238,
+    "target_paragraph_fingerprints_extracted_from_sealed_units": 0,
+    "test_rows": 238
+  },
+  "original_238_manifest_sha256": "1d035a10dfa0aedb5c9b023a7a6f2d970e28f29a5125c562ec26544e17d8f11a",
+  "original_holdout_payload_opened": false,
+  "outcome_counts": {
+    "cleared_independent": 52,
+    "confirmed_collision_to_dev": 0,
+    "unresolved_isolated": 0
+  },
+  "outcome_counts_after_attachment_components": {
+    "cleared_independent": 52,
+    "confirmed_collision_to_dev": 0,
+    "unresolved_isolated": 0
+  },
+  "protocol_sha256": "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833",
+  "receipt_version": "POLICY-STUDY-CUSTODY-ISOLATION/0.2",
+  "recorded_at": "2026-11-30",
+  "request_sha256": "98d36f5975fc84d673a6093bd38de1e085466208917a63510fa7376ee2aac5db",
+  "status": "source_level_blind_comparison_complete"
+}
