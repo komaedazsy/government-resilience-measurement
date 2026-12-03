@@ -1,0 +1,100 @@
+{
+  "eligible_targets": 5685,
+  "excluded_exact_text_signatures_shared_across_groups": 11,
+  "final_group_counts": {
+    "calibration": 8,
+    "challenge_test": 4,
+    "dev": 11,
+    "representative_test": 40,
+    "train": 38
+  },
+  "frozen_bytes": {
+    "eligible_targets.jsonl": "dafc87e5d9e2c4d2e30e0906f5863dc05795b882d0faf6fd09cfe007cb539541",
+    "locked_groups.jsonl": "5533ae75305c6ac9b2d2bcdb72cf1bc4fe399a68819927ec4e007b240a65c29d",
+    "locked_sampling.jsonl": "c8e2fc1516e8a33c14e208bec6b7678430fb33267ab05ed8620460b4eaceff14",
+    "representative_group_draws.jsonl.gz": "45324d18037cfc75e58e8d1cb8ed3f96e4dc588cbe0de2f34d01c9fc2b1fc1d9",
+    "representative_within_group_draws.jsonl.gz": "7f84c8eafec2f851810857d299f76df5d181c3c118f8dc09163669b839eb6366",
+    "sampling_order.json": "0131eb3d7fd249306a6c8d2f0689d244bd88950e502058d07b9751a051549df3",
+    "verified_scan_transcription.json": "29b1845819d48bb9b12e2b00e5fb9018ff1b3a37d2b27e2e6afe0529b2d5398e"
+  },
+  "isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "private_seal_sha256": "d19c0237da35517cbc9d37117319f363ea3abff258e571388d23f516ae104a4e",
+  "protocol_sha256": "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833",
+  "quota_sha256": "55822cebe27814483eed27234b963d6664889794b77dc674c0184024729c1b81",
+  "receipt_version": "POLICY-PRELABEL/1.0",
+  "representative_strata": [
+    {
+      "document_type": "决定",
+      "eligible_groups": 2,
+      "group_probability": 1.0,
+      "issuer_level": "市政府／办公厅",
+      "selected_groups": 2,
+      "year": "2025"
+    },
+    {
+      "document_type": "通知",
+      "eligible_groups": 17,
+      "group_probability": 0.7647058823529411,
+      "issuer_level": "市政府／办公厅",
+      "selected_groups": 13,
+      "year": "2025"
+    },
+    {
+      "document_type": "通告",
+      "eligible_groups": 3,
+      "group_probability": 0.6666666666666666,
+      "issuer_level": "市级部门",
+      "selected_groups": 2,
+      "year": "2025"
+    },
+    {
+      "document_type": "通知",
+      "eligible_groups": 1,
+      "group_probability": 1.0,
+      "issuer_level": "市级部门",
+      "selected_groups": 1,
+      "year": "2025"
+    },
+    {
+      "document_type": "政府令",
+      "eligible_groups": 5,
+      "group_probability": 0.8,
+      "issuer_level": "市政府／办公厅",
+      "selected_groups": 4,
+      "year": "2026"
+    },
+    {
+      "document_type": "通知",
+      "eligible_groups": 15,
+      "group_probability": 0.7333333333333333,
+      "issuer_level": "市政府／办公厅",
+      "selected_groups": 11,
+      "year": "2026"
+    },
+    {
+      "document_type": "通告",
+      "eligible_groups": 8,
+      "group_probability": 0.75,
+      "issuer_level": "市级部门",
+      "selected_groups": 6,
+      "year": "2026"
+    },
+    {
+      "document_type": "通知",
+      "eligible_groups": 1,
+      "group_probability": 1.0,
+      "issuer_level": "市级部门",
+      "selected_groups": 1,
+      "year": "2026"
+    }
+  ],
+  "selected_split_counts": {
+    "calibration": 90,
+    "challenge_test": 64,
+    "dev": 150,
+    "representative_test": 547,
+    "train": 992
+  },
+  "trimmed": 5,
+  "version": "POLICY-DEVELOPMENT/1.0"
+}

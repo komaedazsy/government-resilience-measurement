@@ -1,0 +1,464 @@
+{
+  "actual_purpose_counts": {
+    "fixed_development": 11,
+    "independent_calibration": 8,
+    "independent_challenge_test": 4,
+    "independent_representative_test": 40,
+    "isolated": 1,
+    "train": 38
+  },
+  "approved_independent_source_scope": {
+    "includes_full_scope": 39,
+    "restricted_only": 13
+  },
+  "attachment_disposition_counts": {
+    "excluded": 1,
+    "newly_checked": 81,
+    "verified_operative": 50,
+    "verified_scope_only": 30
+  },
+  "attachment_disposition_manifest_sha256": "c69da0884896f227fca2f5fc8e5493f0dd2710d37f0549893d31a54ebca1cbe6",
+  "cross_purpose_overlaps": {
+    "calibration/challenge_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "calibration/representative_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "dev/calibration": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "dev/challenge_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "dev/representative_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "representative_test/challenge_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "train/calibration": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "train/challenge_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "train/dev": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    },
+    "train/representative_test": {
+      "other_purpose_target_in_context": 0,
+      "purpose_units": 0,
+      "target_ids": 0,
+      "target_signatures": 0,
+      "works": 0
+    }
+  },
+  "cross_split_overlap_groups": 0,
+  "custodian_isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "date": "2026-12-03",
+  "decision_id": "POLICY-STUDY-02",
+  "development_dimension_support": {
+    "calibration": {
+      "dimensions": {
+        "A": {
+          "mask_reasons": {
+            "disagreement": 1,
+            "invalid_review": 1
+          },
+          "max_positive_share": 1.0,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 5,
+          "negative_support_groups": 7,
+          "negative_targets": 87,
+          "pending_only_group_classification": 2,
+          "pending_targets": 2,
+          "positive_groups": 1,
+          "positive_targets": 1
+        },
+        "C": {
+          "mask_reasons": {
+            "invalid_review": 1
+          },
+          "max_positive_share": null,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 7,
+          "negative_support_groups": 8,
+          "negative_targets": 89,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 0,
+          "positive_targets": 0
+        },
+        "E": {
+          "mask_reasons": {
+            "invalid_review": 1
+          },
+          "max_positive_share": 1.0,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 6,
+          "negative_support_groups": 7,
+          "negative_targets": 88,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 1,
+          "positive_targets": 1
+        },
+        "R": {
+          "mask_reasons": {
+            "disagreement": 2,
+            "invalid_review": 1
+          },
+          "max_positive_share": 1.0,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 4,
+          "negative_support_groups": 7,
+          "negative_targets": 84,
+          "pending_only_group_classification": 3,
+          "pending_targets": 3,
+          "positive_groups": 1,
+          "positive_targets": 3
+        }
+      },
+      "groups": 8,
+      "max_targets_per_group": 16,
+      "reused_rows": 0,
+      "rows_with_two_traces": 90,
+      "targets": 90,
+      "works": 8
+    },
+    "dev": {
+      "dimensions": {
+        "A": {
+          "mask_reasons": {
+            "disagreement": 1
+          },
+          "max_positive_share": 0.666667,
+          "negative_only_groups": 8,
+          "negative_support_groups": 11,
+          "negative_targets": 146,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 2,
+          "positive_targets": 3
+        },
+        "C": {
+          "mask_reasons": {
+            "disagreement": 1
+          },
+          "max_positive_share": 1.0,
+          "negative_only_groups": 9,
+          "negative_support_groups": 11,
+          "negative_targets": 148,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 1,
+          "positive_targets": 1
+        },
+        "E": {
+          "mask_reasons": {},
+          "max_positive_share": 1.0,
+          "negative_only_groups": 10,
+          "negative_support_groups": 10,
+          "negative_targets": 145,
+          "pending_only_group_classification": 0,
+          "pending_targets": 0,
+          "positive_groups": 1,
+          "positive_targets": 5
+        },
+        "R": {
+          "mask_reasons": {
+            "disagreement": 4,
+            "invalid_review": 1
+          },
+          "max_positive_share": 0.526316,
+          "negative_only_groups": 3,
+          "negative_support_groups": 11,
+          "negative_targets": 126,
+          "pending_only_group_classification": 1,
+          "pending_targets": 5,
+          "positive_groups": 7,
+          "positive_targets": 19
+        }
+      },
+      "groups": 11,
+      "max_targets_per_group": 16,
+      "reused_rows": 0,
+      "rows_with_two_traces": 150,
+      "targets": 150,
+      "works": 12
+    },
+    "train": {
+      "dimensions": {
+        "A": {
+          "mask_reasons": {
+            "both_pending": 1,
+            "disagreement": 9
+          },
+          "max_positive_share": 0.333333,
+          "negative_only_groups": 30,
+          "negative_support_groups": 38,
+          "negative_targets": 976,
+          "pending_only_group_classification": 4,
+          "pending_targets": 10,
+          "positive_groups": 4,
+          "positive_targets": 6
+        },
+        "C": {
+          "mask_reasons": {
+            "disagreement": 3
+          },
+          "max_positive_share": 0.857143,
+          "negative_only_groups": 34,
+          "negative_support_groups": 38,
+          "negative_targets": 968,
+          "pending_only_group_classification": 0,
+          "pending_targets": 3,
+          "positive_groups": 4,
+          "positive_targets": 21
+        },
+        "E": {
+          "mask_reasons": {
+            "both_pending": 1,
+            "disagreement": 4
+          },
+          "max_positive_share": 1.0,
+          "negative_only_groups": 34,
+          "negative_support_groups": 38,
+          "negative_targets": 985,
+          "pending_only_group_classification": 3,
+          "pending_targets": 5,
+          "positive_groups": 1,
+          "positive_targets": 2
+        },
+        "R": {
+          "mask_reasons": {
+            "both_pending": 6,
+            "disagreement": 13,
+            "invalid_review": 1
+          },
+          "max_positive_share": 0.361111,
+          "negative_only_groups": 17,
+          "negative_support_groups": 38,
+          "negative_targets": 936,
+          "pending_only_group_classification": 6,
+          "pending_targets": 20,
+          "positive_groups": 15,
+          "positive_targets": 36
+        }
+      },
+      "groups": 38,
+      "max_targets_per_group": 32,
+      "reused_rows": 0,
+      "rows_with_two_traces": 992,
+      "targets": 992,
+      "works": 38
+    }
+  },
+  "eligible_targets_manifest_sha256": "dafc87e5d9e2c4d2e30e0906f5863dc05795b882d0faf6fd09cfe007cb539541",
+  "final_grouping_manifest_sha256": "3a3dc96e68e7d73ad4b9f84526f174d72869eafc64b8ab68a2d0df699e52fe74",
+  "fitting_authorized": false,
+  "historical_exposure_disposition_manifest_sha256": "4ee76069fa3a5276b160c407d985350b88b59c2443a7d3a0ff41513a9a727b2b",
+  "independent_test_seal_receipt_sha256": "687d5d0d1548c905a90eee889166fd1e1836eeafc1c92a229b3cd0f0ce44b746",
+  "locked_groups_manifest_sha256": "5533ae75305c6ac9b2d2bcdb72cf1bc4fe399a68819927ec4e007b240a65c29d",
+  "original_238_comparison_scope": "source-level identity and full-work fingerprints",
+  "package_readable_path": "data/temporary/policy-study-v1/policy-dev-v1.0.jsonl",
+  "package_sha256": "219d53a0ce896281a0d202f7946e50309063c79471cd72edfc57527b8912134f",
+  "package_version": "POLICY-STUDY-DEV/1.0",
+  "pre_label_receipt_sha256": "0bb3c2ba54dc9138b7f614ff8fb85614066062c4016a7b8aad82ef4c1f50c936",
+  "protocol_sha256": "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833",
+  "quota_plan_sha256": "55822cebe27814483eed27234b963d6664889794b77dc674c0184024729c1b81",
+  "quota_sha256": "55822cebe27814483eed27234b963d6664889794b77dc674c0184024729c1b81",
+  "receipt_version": "POLICY-DATA-AUDIT/1.0",
+  "review_method": {
+    "additional_original_test_data_in_export": false,
+    "development_fresh_session_counts": [
+      105,
+      106
+    ],
+    "development_trace_sha256": "d891cc65057e182bcd96ecdca707303c13fcbb95954e879c1f6cba38a38c6944",
+    "distinct_model_versions": true,
+    "independent_test_reference_support_released": false,
+    "model_versions": [
+      "gemini-flash (Antigravity workflow)",
+      "gemini-pro (Antigravity workflow)"
+    ],
+    "pending_labels_in_export": "null with mask 0",
+    "prompt_sha256": "18805d9753e411d47f774393aeb69ddcbc648122cd48b1534199e48eec8de2e8",
+    "prompt_version": "R14-MS-pilot-reference/0.1",
+    "reused_note": "2 prior pilot GPT-pair rows were freshly re-reviewed under the uniform (gemini-flash, gemini-pro) pair to maintain homogeneous reviewer slots across all 1,843 targets.",
+    "reused_prior_gpt_rows_in_final_export": 0,
+    "same_model_family": true
+  },
+  "sample_text_scope_all_independent": {
+    "full_scope_targets": 502,
+    "includes_full_scope": 39,
+    "proofread_scan_targets": 5,
+    "restricted_only": 13,
+    "restricted_scope_targets": 199
+  },
+  "sample_text_scope_by_use": {
+    "calibration": {
+      "full_scope_targets": 90,
+      "includes_full_scope": 8,
+      "proofread_scan_targets": 0,
+      "restricted_scope_targets": 0
+    },
+    "challenge_test": {
+      "full_scope_targets": 48,
+      "includes_full_scope": 3,
+      "proofread_scan_targets": 0,
+      "restricted_only": 1,
+      "restricted_scope_targets": 16
+    },
+    "dev": {
+      "full_scope_targets": 85,
+      "includes_full_scope": 6,
+      "proofread_scan_targets": 0,
+      "restricted_only": 5,
+      "restricted_scope_targets": 65
+    },
+    "representative_test": {
+      "full_scope_targets": 364,
+      "includes_full_scope": 28,
+      "proofread_scan_targets": 5,
+      "restricted_only": 12,
+      "restricted_scope_targets": 183
+    },
+    "train": {
+      "full_scope_targets": 613,
+      "includes_full_scope": 25,
+      "proofread_scan_targets": 0,
+      "restricted_only": 13,
+      "restricted_scope_targets": 379
+    }
+  },
+  "source_provenance_manifest_sha256": "273c86d2462249744ad160c5119bcc61fe68a7e274e0379a1f3048fa59d8a9de",
+  "train_group_cap": 32,
+  "train_seed_batch_precheck": {
+    "13": {
+      "anchor_pair_exposures": [
+        2916,
+        2967,
+        2946,
+        2961
+      ],
+      "dimension_skipped_batches": [
+        102,
+        126,
+        168,
+        180
+      ],
+      "effective_anchor_pair_exposures": [
+        1323,
+        960,
+        285,
+        96
+      ],
+      "empty_batches": 68,
+      "max_targets_from_same_group_in_batch": 1,
+      "rank_comparisons": [
+        1547,
+        939,
+        267,
+        90
+      ]
+    },
+    "29": {
+      "anchor_pair_exposures": [
+        2916,
+        2967,
+        2946,
+        2961
+      ],
+      "dimension_skipped_batches": [
+        104,
+        124,
+        168,
+        180
+      ],
+      "effective_anchor_pair_exposures": [
+        1291,
+        991,
+        285,
+        95
+      ],
+      "empty_batches": 63,
+      "max_targets_from_same_group_in_batch": 1,
+      "rank_comparisons": [
+        1533,
+        942,
+        267,
+        89
+      ]
+    },
+    "47": {
+      "anchor_pair_exposures": [
+        2916,
+        2967,
+        2946,
+        2961
+      ],
+      "dimension_skipped_batches": [
+        104,
+        126,
+        168,
+        180
+      ],
+      "effective_anchor_pair_exposures": [
+        1296,
+        959,
+        286,
+        96
+      ],
+      "empty_batches": 68,
+      "max_targets_from_same_group_in_batch": 1,
+      "rank_comparisons": [
+        1544,
+        938,
+        268,
+        90
+      ]
+    }
+  },
+  "verified_ai_consensus": true,
+  "verified_attachment_audit": true,
+  "verified_group_isolation": true,
+  "verified_single_source_policy": true
+}
