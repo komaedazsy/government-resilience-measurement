@@ -1,4 +1,19 @@
-# 第 14 轮三来源模型训练报告
+# 模型训练与冻结候选报告
+
+## POLICY-STUDY/1.1 单来源公文正式拟合与冻结候选（2026-12-14）
+
+**当前状态**：依据 Astra 签发的 [POLICY-STUDY-05](decision_log.md#policy-study-05) 正式训练放行决定，已在 Google Colab `Tesla T4`（`CUDA 13.0`、`PyTorch 2.14.1+cu130`、`FP32`、`eager` 注意力、`deterministic_algorithms=True`、`gradient_checkpointing=True`）上完成单来源政策公文（`P`）4 臂 × 3 种子（`13 / 29 / 47`）共 **12 次正式拟合**及 `combine` 集成，全程严守盲态，未接触任何保管侧独立测试材料。
+
+- **锁定绑定核验**：`study = POLICY-STUDY/1.1`、协议 SHA-256 `7cd75523a89352f8af1ffe57728fd07ec131c38061770d78fb6831b7e5376412`、开发包 `POLICY-STUDY-DEV/1.1`（`e706c4f120c77cac6c27e4c3a8a2380a52ed56c97acdb60d931a43cc305c1459`）、审计回执（`4032179e71194a8ad8ddfb4ae55ed2f16da05c0b445c9eed923036578b865795`）及锁定代码清单 [policy-study-v1/model/SHA256SUMS](../policy-study-v1/model/SHA256SUMS)（`171e171c97d1fbf3f16236b646c887759562f028a995cf0a3d97c800403c3d60`）全部逐项匹配。
+- **候选清单与阈值状态**：[candidate-manifest.json](policy-study-v1/freeze-v1.1/combined/candidate-manifest.json) SHA-256 为 **`094902a59d099973658c70c16611ccf7752375bd3841f2fd96afc8cc56be2f19`**。独立校准集（8 组 / 90 段）四维正组数为 `1 / 0 / 1 / 1`，四臂四维校准阈值全部锁定为 `null`。
+- **固定开发集（`P/dev`，11 组 / 150 段）结果与主终点 `R` 维提名**：
+  - 唯一主终点 `R` 维集成 AP（三种子均值 ± 标准差）：`P/B = 0.933520`（`0.922425 ± 0.024767`）、`P/M = 0.901904`（`0.902382 ± 0.007669`）、`P/S-rank = 0.873446`（`0.875115 ± 0.028810`）、`P/S-bce = 0.873699`（`0.880574 ± 0.006551`）；
+  - 探索性 `A` 维集成 AP 分别为 `0.209028` / `0.104060` / `0.322222` / `0.097347`，`C` / `E` 因 `P/dev` 正组不足 2 均记 `NA`；
+  - 暂以 **`P/B` 三种子集成**作为主终点 `R` 维领先候选提名，四臂 12 检查点一并提交冻结审定。详情与 12 个检查点指纹见 [冻结审定摘要](policy-study-v1/freeze-v1.1/summary.md) 与 [RELEASE-SHA256SUMS](policy-study-v1/freeze-v1.1/RELEASE-SHA256SUMS)。权重检查点按臂归档（不入 Git 分支）。
+
+---
+
+# 第 14 轮三来源模型训练报告（历史归档）
 
 2026-11-25 · Sol 模型工程 · R14-MS/1.0 + S1 · V1.3.2
 

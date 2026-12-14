@@ -1,0 +1,73 @@
+{
+  "R": {
+    "threshold": null,
+    "label_group_counts": [
+      7,
+      1
+    ],
+    "scored_explicit": 87,
+    "leave_one_group_out": {
+      "POLGRP-0195c8e785c753e118b7981c9e352d50": null,
+      "POLGRP-1d15a02e407f9483cc149f65554db3c5": null,
+      "POLGRP-4d8b6030ae6634cdf854c2e4e9eccf47": null,
+      "POLGRP-59b3b66ccf4fb83113f52d67a3ce07d5": null,
+      "POLGRP-602ca7e90597e7b2106d02b3853fffb7": null,
+      "POLGRP-bfa6cd502d24f4a1c5e3be8b565e442d": null,
+      "POLGRP-bffeff20e5ba93153f3eaf3d98187529": null
+    }
+  },
+  "C": {
+    "threshold": null,
+    "label_group_counts": [
+      8,
+      0
+    ],
+    "scored_explicit": 89,
+    "leave_one_group_out": {
+      "POLGRP-0195c8e785c753e118b7981c9e352d50": null,
+      "POLGRP-1d15a02e407f9483cc149f65554db3c5": null,
+      "POLGRP-4d8b6030ae6634cdf854c2e4e9eccf47": null,
+      "POLGRP-59b3b66ccf4fb83113f52d67a3ce07d5": null,
+      "POLGRP-602ca7e90597e7b2106d02b3853fffb7": null,
+      "POLGRP-b92049c8bdca5439ea791fbb9135c619": null,
+      "POLGRP-bfa6cd502d24f4a1c5e3be8b565e442d": null,
+      "POLGRP-bffeff20e5ba93153f3eaf3d98187529": null
+    }
+  },
+  "A": {
+    "threshold": null,
+    "label_group_counts": [
+      7,
+      1
+    ],
+    "scored_explicit": 88,
+    "leave_one_group_out": {
+      "POLGRP-0195c8e785c753e118b7981c9e352d50": null,
+      "POLGRP-1d15a02e407f9483cc149f65554db3c5": null,
+      "POLGRP-4d8b6030ae6634cdf854c2e4e9eccf47": null,
+      "POLGRP-59b3b66ccf4fb83113f52d67a3ce07d5": null,
+      "POLGRP-602ca7e90597e7b2106d02b3853fffb7": null,
+      "POLGRP-b92049c8bdca5439ea791fbb9135c619": null,
+      "POLGRP-bfa6cd502d24f4a1c5e3be8b565e442d": null,
+      "POLGRP-bffeff20e5ba93153f3eaf3d98187529": null
+    }
+  },
+  "E": {
+    "threshold": null,
+    "label_group_counts": [
+      7,
+      1
+    ],
+    "scored_explicit": 89,
+    "leave_one_group_out": {
+      "POLGRP-0195c8e785c753e118b7981c9e352d50": null,
+      "POLGRP-1d15a02e407f9483cc149f65554db3c5": null,
+      "POLGRP-4d8b6030ae6634cdf854c2e4e9eccf47": null,
+      "POLGRP-59b3b66ccf4fb83113f52d67a3ce07d5": null,
+      "POLGRP-602ca7e90597e7b2106d02b3853fffb7": null,
+      "POLGRP-b92049c8bdca5439ea791fbb9135c619": null,
+      "POLGRP-bfa6cd502d24f4a1c5e3be8b565e442d": null,
+      "POLGRP-bffeff20e5ba93153f3eaf3d98187529": null
+    }
+  }
+}
