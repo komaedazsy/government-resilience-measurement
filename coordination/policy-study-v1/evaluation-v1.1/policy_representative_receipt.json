@@ -1,0 +1,36 @@
+{
+  "study": "POLICY-STUDY/1.1",
+  "queue": "policy_representative",
+  "protocol_sha256": "7cd75523a89352f8af1ffe57728fd07ec131c38061770d78fb6831b7e5376412",
+  "freeze_sha256": "094902a59d099973658c70c16611ccf7752375bd3841f2fd96afc8cc56be2f19",
+  "input_sha256": "4f3a9dbd07b9bb529ea26e947f0644360386aa40f0499868b12ecce0cf3dd14c",
+  "predictions_sha256": "2cedd03c8f6eaf016a0447c928050f9a4cc0752f55b02f2abcb81f904e9e05b3",
+  "custody_details_sha256": "ff5c1e516773c595ebbbfcf8df781035eb3bc1a316959d6417d4b28b1d5c07b1",
+  "code": {
+    "contract.py": "e92a29ad97cae0fbd9055d2ab3a4ab1ea386c3e6e489c571cec8be6793d3ab2b",
+    "windows.py": "b6d90cd664069c36dd24216909ac313de6314697deaa7f0f4f155592a4bbd14f",
+    "modeling.py": "9ae62505718b5602f5b016ef588b2ae46d273e4b1a497c5bb4368fe68d82934b",
+    "evaluation.py": "8059b7835f9ba60859802e8747194a244630f9490807b1dfad599662233e4566",
+    "run.py": "d09b7e15bd04230a4821a83f98910ba4f296f479cf7e8129f99d18d0241bd53d",
+    "base-lock.json": "7e3f855cb976e9faeb6803d3d1e0a83fa8c7a119fc479e5f1e99f6cc15a639a9"
+  },
+  "freeze_decision_id": "POLICY-STUDY-06",
+  "freeze_decision_log_sha256": "95bc7af5c3b33eb1930599100538049a32af565e115329c343f28adb01d75fd0",
+  "rows": 547,
+  "prediction_rows": 8752,
+  "environment": {
+    "python": "3.12.6",
+    "torch": "2.9.1",
+    "transformers": "4.57.1",
+    "numpy": "2.2.5",
+    "sklearn": "1.9.1",
+    "tokenizers": "0.22.2",
+    "platform": "macOS-15.7.4-arm64-arm-64bit",
+    "cuda": null,
+    "device": "cpu",
+    "accelerator": "arm64",
+    "precision": "fp32",
+    "deterministic_algorithms": true,
+    "attention": "eager"
+  }
+}

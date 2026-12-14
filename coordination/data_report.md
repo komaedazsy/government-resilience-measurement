@@ -2,6 +2,19 @@
 
 更新于 2026-12-14
 
+## POLICY-STUDY-06 一次性盲测评估与三项敏感性分析汇总
+
+2026-12-14 · `POLICY-STUDY/1.1` · 依据 [POLICY-STUDY-06](decision_log.md#policy-study-06)（保管侧本地执行；测试原文、个体标签与评估 ID 映射继续留存保管侧私有 `0700` 目录，共享仓库仅含聚合报告与推理回执，临时解压的 `.pt` 权重已清理）。
+
+- **先锁定预测、后联结参照**：在 `policy_representative`（40 组 / 547 段）与 `policy_challenge`（4 组 / 64 段）上运行 `run.py predict`（`--decision-id POLICY-STUDY-06`，`--freeze-sha256 094902a59d099973658c70c16611ccf7752375bd3841f2fd96afc8cc56be2f19`），先锁定 `predictions.jsonl`（SHA-256 分别为 `2cedd03c8f6eaf016a0447c928050f9a4cc0752f55b02f2abcb81f904e9e05b3` 与 `f2ec687a7b1ba0344a244e501b2d6b34693598456e7b60d52a6530ae8c2bf40e`）与 `receipt.json`，再联结参照并同台运行 `R11`、`R13 B/C256` 及测试端跨家族第三判 `gpt-6-luna`（覆盖 609/611 段，88 个独立只读会话）。
+- **代表性队列主终点 `R` 维（两级入样概率倒数加权 AP / 未加权 AP）**：
+  - `P/B`（揭盲前主提名）：`0.950096` / `0.768623`；`P/M`：`0.912351` / `0.765361`；`P/S-rank`：`0.972816` / `0.863838`；`P/S-bce`：`0.885717` / `0.643668`；冻结历史主参照 `R11`：`0.293230` / `0.199485`（3 段弃判）。
+  - 探索性维度中，`C`（2 正组）加权 AP 为 `P/B 0.7449`、`P/S-rank 0.7370`、`P/M 0.5629`、`R11 0.2979`、`P/S-bce 0.0333`；`A`（2 正组）为 `R11 0.7188`、`R13 B 0.3533`、`P/M 0.1927`、`R13 C256 0.1770`、`P/S-rank 0.1040`、`P/B 0.0710`、`P/S-bce 0.0482`；`E`（0 正组）记 `NA`，严格四维宏 AP 合规记 `NA`。
+- **5,000 次 Rao-Wu 配对重抽与三项敏感性（`R` 维加权 AP 配对差值）**：
+  - `P/B − R11`：$\Delta = +0.662454$（95% CI `[+0.597861, +0.726654]`，去一组 0/40 逆转；`Flash +0.4908`、`Pro +0.6719`、三方一致 `+0.6641`、`gpt-6-luna` 单独 `+0.4637`）→ 满足 `POLICY-STUDY-06` **第 1 档**；
+  - 四臂对照：`P/M − P/B = −0.037745`（95% CI `[−0.109417, −0.004284]`），`P/S-rank − P/M = +0.060464`（`[+0.022306, +0.136301]`），`P/S-rank − P/S-bce = +0.087099`（`[+0.044349, +0.155819]`），CoSENT 排序与句对表示在全敏感性下均保持稳健正差值。
+- **交付清单**：[评估总结](policy-study-v1/evaluation-v1.1/summary.md) · [聚合评估 JSON](policy-study-v1/evaluation-v1.1/evaluation_report.json) · [代表性推理回执](policy-study-v1/evaluation-v1.1/policy_representative_receipt.json) · [困难队列推理回执](policy-study-v1/evaluation-v1.1/policy_challenge_receipt.json) · [校验清单](policy-study-v1/evaluation-v1.1/SHA256SUMS)
+
 ## POLICY-STUDY-03 训练侧补强、跨家族第三判复核与 POLICY-STUDY-DEV/1.1 交付
 
 2026-12-14 · `POLICY-STUDY-DEV/1.1` · 依据 [POLICY-STUDY-03](decision_log.md#policy-study-03) 与 [数据窗口任务单](policy-study-v1/data_window_task_v1.1.md)（仅补强训练侧一轮；`DEV/1.0` 原版及两类独立测试队列、封存回执 `687d5d0d1548c905a90eee889166fd1e1836eeafc1c92a229b3cd0f0ce44b746` 与 5,000 次重抽表均**一行未动**）。

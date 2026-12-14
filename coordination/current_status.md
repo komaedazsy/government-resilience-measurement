@@ -1,12 +1,12 @@
 # 第 14 轮多来源研究状态
 
-更新于 2026-12-14。**公文单来源研究已获正式训练放行（`POLICY-STUDY-05`），进入 4 臂 × 3 种子 = 12 次拟合与 `combine` 集成阶段。** Astra 已核验回填后的 `data-lock-v1.1`（清单 `5ad21d77...`，审计回执 `4032179e...`）、锁定模型工程代码（清单 `171e171c...`，13 项单测全过）与单来源实物预检 `preflight-v1.1`（`f627a6ef...`），正式绑定协议 `POLICY-STUDY/1.1`（`7cd75523...`）与开发包 `POLICY-STUDY-DEV/1.1`（`e706c4f1...`）放行训练。`R` 为唯一主终点维度（代表性测试加权 AP 为主，主宏 AP 分母 = 1），`C / A / E` 为探索性维度，校准四维阈值锁定为 `null`。两类独立测试队列继续封存，须待模型冻结决定签发后方可由数据窗口离线盲评。[最新科研决定](decision_log.md#policy-study-05) · [协议 1.1 定稿](policy-study-v1/protocol_v1.1.md) · [DEV/1.1 实物预检](policy-study-v1/preflight-v1.1/summary.md)
+更新于 2026-12-14。**固定政策公文单来源研究（`POLICY-STUDY/1.1`）已完成一次性盲测评估与三项敏感性审查，正式结项（`POLICY-STUDY-07`）。** 在独立代表性测试（40 组／547 段）的唯一主终点 `R`（抵抗力）维两级概率加权 AP 上，揭盲前主提名 `P/B`（`0.9501`）相对历史冻结主参照 `R11`（`0.2932`）取得配对差值 $\Delta = +0.6625$（95% Rao-Wu CI `[+0.5979, +0.7267]`，去一组 0/40 翻转，单原判与 OpenAI `gpt-6-luna` 跨家族第三判全正），达到 `POLICY-STUDY-06` 预锁**第 1 档**；四臂受控对照中 **`P/S-rank`（MacBERT + V1.3.2 定义锚句余弦 + CoSENT 排序）** 取得全场最高加权／未加权 AP（`0.9728`／`0.8638`），且 `S-rank − M`（`+0.0605`）与 `S-rank − S-bce`（`+0.0871`）在全部五套参照下 95% CI 下界均 `> 0`，精准证实增益源自 CoSENT 成对排序目标。代表性队列 `E` 为 0 正组，严格四维宏 AP 合规记 `NA`。因校准阈值为 `null` 且 `C / A / E` 为探索性稀疏维度，现行二值生产参照维持 `R11` 不作整体替换；核准冻结的 `P/S-rank` 与 `P/B` 用于政策公文 `R` 维连续证据排序。[结项决定](decision_log.md#policy-study-07) · [盲评报告](policy-study-v1/evaluation-v1.1/summary.md) · [协议 1.1 定稿](policy-study-v1/protocol_v1.1.md)
 
-**下一步。** **模型与工程窗口**保持盲态，在租用 GPU（如 Google Colab L4）以 `--decision-id POLICY-STUDY-05` 执行 12 次正式 `fit` 与 `combine`，归档检查点指纹并提交 `candidate-manifest.json`（及 SHA-256）、`R` 维提名与误差容忍度供 Astra 审查签发“模型冻结”。**数据窗口**在模型冻结决定签发前保持独立测试封存不动。
+**结项与归档状态。** 本研究全部阶段（协议定稿 → 盲查配额 → 训练单轮补强与跨家族复核 → 12 次 T4 确定性拟合 → 模型冻结 → 保管侧先锁预测后一次性盲评）已完整闭合。原 238 段与本次 44 个独立测试单元（547 + 64 段）继续在保管侧私有 `0700` 目录长期封存，不回流训练。
 
 第 14 轮三来源方案已结项。2025 年唯一共同层无法分配互斥实验用途，2026 年已查栏目无共同层，2024 年未触发全年扩框。原三来源实验未进入正式训练或独立评分。[两年审查结论](round14/frame_feasibility.md) · [结项决定](decision_log.md#r14-ms-09)
 
-**保管方交付更新（2026-12-14）。** 数据窗口已完成 `POLICY-STUDY-DEV/1.1` 单轮训练补强与跨家族第三判复核：训练集扩至 136 组／1,968 段（保留原 38 组／992 段，新增既有组无标签线索补段 49 段及 2010–2024 年盲查隔离公文 98 组／927 段），固定开发 11／150、独立校准 8／90 及两类封存测试队列（40／547、4／64）逐行不变。全包 8,832 项中 8,676 项（98.23%）双判一致，156 项屏蔽；OpenAI 家族 `gpt-6-luna` 完成 703／761 目标行独立盲判复核。Astra 已独立复算全部计数与批次指纹。[数据报告](data_report.md) · [第一阶段盘点](policy-study-v1/enrichment-v1.1/SHA256SUMS) · [锁定回执 1.1](policy-study-v1/data-lock-v1.1/SHA256SUMS)
+**保管方盲评交付更新（2026-12-14）。** 数据窗口已在保管侧本地按 `POLICY-STUDY-06` 对 `policy_representative`（40 组／547 段）与 `policy_challenge`（4 组／64 段）完成离线推理，先锁定 `predictions.jsonl`（`2cedd03c...`、`f2ec687a...`）与回执哈希，再完成 `R11`／`R13 B/C256` 同台评分、5,000 次 Rao-Wu 配对重抽及测试端 OpenAI `gpt-6-luna` 跨家族第三判盲评（覆盖 609／611 段，代表性队列 `R` 正例确认率 `0.8667`、负例确认率 `0.9903`），共享报告零原文与 ID 泄露，临时 `.pt` 权重已清理。[数据报告](data_report.md) · [盲评清单](policy-study-v1/evaluation-v1.1/SHA256SUMS)
 
 | 工作项 | 当前证据／状态 | 下一责任人及交付 |
 |---|---|---|
@@ -15,14 +15,14 @@
 | 2026 共同覆盖盘点 | v0.1、v0.2 均已签收；两层补查新增合格事件 0 | 截至 11 月 25 日已查栏目无共同层，与 2025 分年报告。[补框审查](../round14-multisource/data/frame-2026-v0.2/review.md) |
 | 2025 共同覆盖盘点 | 248 件、247 组，唯一共同层扣已知暴露及未决碰撞后 P/S/N 为 1／2／55；每来源等量训练容量 0 | 已签收为有界描述性编目；2024 门槛未触发。[分层容量](../round14-multisource/data/frame-2025-v0.1/coverage_and_capacity.json) |
 | S 来源边界 | 先导开场／答复共 3 组；2025 年框另核余力军、万拥华两场完整答复，张智归原开发侧组 | 归档体裁依据、轮次、暴露与关联，按各年度分母计数 |
-| 模型工程 | BERT、MacBERT 底座及句对对照已锁，13 项单来源测试通过，工程清单 `171e171c...` 与 `preflight-v1.1`（`f627a6ef...`）均已核验通过。[模型交接](policy-study-v1/model_window_handoff.md) · [DEV/1.1 预检](policy-study-v1/preflight-v1.1/summary.md) | **已按 `POLICY-STUDY-05` 获正式训练放行**（`verify_release` 自动校验通过）。在 Colab L4 执行 12 次拟合与 `combine`，完成后交 `candidate-manifest.json` 待冻结审查 |
-| 固定公文研究（1.1 定稿） | 2025–2026 框 102 个单元（开发 49、独立 52、隔离 1）加 2010–2024 隔离训练组件 98 个。`POLICY-STUDY/1.1`、`POLICY-QUOTA/1.1` 与 `data-lock-v1.1`（`5ad21d77...`）全部闭合。[协议 1.1](policy-study-v1/protocol_v1.1.md) | `R` 定为唯一主终点维度，`C / A / E` 定为探索性维度；数据窗口保持测试封存待模型冻结后执行离线盲评与测试端跨家族第三判 |
-| 历史证据 | 208 件历史暴露身份已登记，含早期 23 段所属 15 组、R13 新批 10 组、旧 R14 49 组及其中 37 个先导组。原 238 段继续封存。[历史覆盖审计](../round14-multisource/data/pilot-v0.1/history/exposure_audit.json) | 保管方已交候选绑定的来源盲查回执。[隔离回执](policy-custodian-return-v0.1/isolation_receipt.json) |
-| 原三来源独立批 | 2025 年 218 个组在可比历史范围未见碰撞，已证实独立的组为 0。正式测试 0 行 | 原 238 段继续封存；未来获盲比对回执仍不能补足单一公文组的容量 |
-| 生产决定 | R11 继续作历史参照，新模型没有三来源独立比较结果 | 本轮不作生产候选提名 |
+| 模型工程 | Colab `Tesla T4` 完成 12 次确定性拟合与 `combine`，`freeze-v1.1`（25/25）已按 `POLICY-STUDY-06` 冻结（`094902a5...`）。[训练报告](training_report.md) · [冻结摘要](policy-study-v1/freeze-v1.1/summary.md) | **已结项**。冻结权重包指纹登记于 `RELEASE-SHA256SUMS`（`9666e648...`） |
+| 固定公文研究（1.1 定稿） | 一次性盲评 `evaluation-v1.1`（4/4，清单 `d30cfef5...`）已签收。代表性 `R` 加权 AP：`P/S-rank 0.9728`、`P/B 0.9501`、`P/M 0.9124`、`P/S-bce 0.8857`、`R11 0.2932`。[盲评总结](policy-study-v1/evaluation-v1.1/summary.md) | **已按 `POLICY-STUDY-07` 结项**。确立定义锚句句对 + CoSENT 排序在公文 `R` 维的稳健正增益；独立测试批继续长期封存 |
+| 历史证据 | 208 件历史暴露身份已登记，含早期 23 段所属 15 组、R13 新批 10 组、旧 R14 49 组及其中 37 个先导组。原 238 段继续封存。[历史覆盖审计](../round14-multisource/data/pilot-v0.1/history/exposure_audit.json) | 保管方已交候选绑定来源盲查及 2010–2024 训练补强盲查回执，全程未拆封原 238 段目标标签。[隔离回执](policy-custodian-return-v0.1/isolation_receipt.json) |
+| 原三来源独立批 | 2025 年 218 个组在可比历史范围未见碰撞，已证实独立的组为 0。正式测试 0 行 | 原 238 段继续封存；原三来源方案已按 `R14-MS-09` 收束 |
+| 生产决定 | 二值四维生产流水线继续维持 `R11`（新四臂校准阈值为 `null`，且 `C / A / E` 为稀疏探索维度） | **核准冻结的 `P/S-rank` 与 `P/B` 用于政策公文 `R` 维无阈值连续证据排序**；未来若转二值生产仅需另建 `R` 独立校准批定阈值 |
 
 工程实物位于 `round14-multisource/`，旧 R14 归档在 `round14-20261125/`。既有任务单与矩阵用于复核原设计；科研决定以正式日志为准。[冻结协议](research_protocol.md) · [决策日志](decision_log.md)
 
-**最近核验。** 12 月 14 日，Astra 在提交 `b61924f` 上复核回填后的 `data-lock-v1.1`（4/4 通过，审计回执 `4032179e...`）、`policy-study-v1/model/SHA256SUMS`（8/8 通过）、13 项合成单测与 `preflight-v1.1`（2/2 通过，`preflight.json` `f627a6ef...`），签发 `POLICY-STUDY-05` 正式训练放行，并实测确认 `contract.verify_release` 对 `POLICY-STUDY-05` + `POLICY-STUDY-DEV/1.1` + `POLICY-STUDY/1.1` 校验通过，而对旧决定与 `DEV/1.0` 继续阻断。12 月 3 日 `DEV/1.0` 复核见 [POLICY-STUDY-03](decision_log.md#policy-study-03)；11 月 29 日三来源编目验收见 [R14-MS-09](decision_log.md#r14-ms-09)。
+**最近核验。** 12 月 14 日，Astra 独立核验 `evaluation-v1.1/`（4/4 通过，清单 `d30cfef5...`）、两队列推理回执输入哈希与 `independent_test_seal_receipt.json`（`687d5d0d...`）的密码学衔接、零测试原文／ID 泄露、5,000 次 Rao-Wu 配对区间与五套参照（主双判、双单原判、三方一致、`gpt-6-luna` 跨家族单独参照）敏感性，签发 `POLICY-STUDY-07` 最终结项决定，并确认既有 `POLICY-STUDY-05`、`POLICY-STUDY-06` 门禁校验不受影响。同日早前协议 1.1、训练放行与模型冻结记录见 [决策日志](decision_log.md#policy-study-04)；11 月 29 日三来源编目验收见 [R14-MS-09](decision_log.md#r14-ms-09)。
 
 **Git 交接核验（2026-11-25）。** 任务文件提交为 `4d6e27b8e9c6c5e75091862a0a9cdc720b022c0e`。Astra 在独立检出复核了正式入口、兼容日志和冻结协议指纹，重跑 14 项合成测试通过。数据 Sol 在共享工作区确认交接分支 HEAD 为 `ab887bd0777bf06d77af0e90897eedf758d4a08f`，可读取当前数据任务单。[数据包增量汇总](../round14-multisource/data/pilot-v0.2/aggregation.json)
