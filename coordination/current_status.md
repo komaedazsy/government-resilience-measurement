@@ -1,12 +1,12 @@
 # 第 14 轮多来源研究状态
 
-更新于 2026-12-03。**公文研究开发包 POLICY-STUDY-DEV/1.0 已通过实物、回执与预检核验；训练裁决为暂缓。** 依据是 POLICY-STUDY-03：E 训练正例 2 段且来自 1 组，A 正例 6 段，C 正例 85.7% 集中于 1 组，C/A/E 的四臂比较无法解释为方法效应。独立池已用尽，盲测只做一次，因此先在开发侧补强训练一轮，不终止立项。校准四维空阈值按协议接受，主终点为 AP。同家族双判有条件接受。两类测试队列继续封存。[最新科研决定](decision_log.md#policy-study-03) · [实物预检](policy-study-v1/preflight-v1.0/summary.md) · [协议定稿](policy-study-v1/protocol.md)
+更新于 2026-12-14。**Astra 已签收 POLICY-STUDY-DEV/1.1 单轮训练补强与跨家族第三判复核，正式签发定稿协议 POLICY-STUDY/1.1 与配额清单 POLICY-QUOTA/1.1；训练维持暂缓，待回执协议哈希绑定与 preflight-v1.1 预检闭环后放行。** 依据 [POLICY-STUDY-04](decision_log.md#policy-study-04)：补强后训练集为 136 组／1,968 段（含 2010–2024 年盲查隔离公文 98 组／927 段及既有 38 组无标签线索补段 49 段），`dev`（11／150）、`calibration`（8／90）及封存测试队列（40／547、4／64）逐行未动。仅 `R` 维同时通过训练门槛（215 段／60 组／单组 0.0977）与跨家族一致正例确认率门槛（0.8447，极值下界 0.7342 ≥ 0.70），锁定为**唯一主终点维度**；`C`（跨家族确认率 0.5610）、`A`（0.6346）、`E`（训练 12 正段 `< 20`）按预定退路定为**探索性维度**。校准四维空阈值保持 `null`，测试端跨家族第三判敏感性分析已写入 1.1 协议。[协议 1.1 定稿](policy-study-v1/protocol_v1.1.md) · [配额 1.1 定稿](policy-study-v1/quota_plan_v1.1.md) · [数据报告](data_report.md)
 
-**下一步。** 保管执行方已指定为**数据窗口**，按[任务单](policy-study-v1/data_window_task_v1.1.md)分两阶段执行。第一阶段只交盘点、文书线索规则、判读者版本补登和 2025 年以前公文的可行性申请，不做判读。Astra 裁决并签署 POLICY-QUOTA/1.1 与 POLICY-STUDY/1.1 后，进入一轮判读、跨家族复核与 DEV/1.1 制包。R 单维捷径不采用，见[执行指定](decision_log.md#policy-data-window)。未达门槛的维度按 POLICY-STUDY-03 第 4 项降为探索性维度，R 维未达门槛则终止立项。模型与工程窗口维持合成测试，等待 DEV/1.1 后再做单来源实物预检；DEV/1.0 上不运行正式拟合。
+**下一步（放行前两步技术闭环）。** （1）**数据窗口**保持 `policy-dev-v1.1.jsonl`（`e706c4f1...`）字节不动，仅将 `data-lock-v1.1/policy-dev-v1.1-audit.json` 的 `protocol_sha256` 与 `quota_plan_sha256` 更新绑定为 `POLICY-STUDY/1.1`（`7cd75523...`）与 `POLICY-QUOTA/1.1`（`1f5a3cd2...`）并刷新 `data-lock-v1.1/SHA256SUMS`；（2）**模型与工程窗口**将 `contract.py` 同步至 `POLICY-STUDY/1.1` 定稿哈希、补充 `dimension_active_batches` 与主终点／四维并列汇总单测、更新 `policy-study-v1/model/SHA256SUMS`，并在 `DEV/1.1` 上运行 `run.py audit` 交付 `coordination/policy-study-v1/preflight-v1.1/`。两项就位后由 Astra 签发 `POLICY-STUDY-05` 正式训练放行。
 
 第 14 轮三来源方案已结项。2025 年唯一共同层无法分配互斥实验用途，2026 年已查栏目无共同层，2024 年未触发全年扩框。原三来源实验未进入正式训练或独立评分。[两年审查结论](round14/frame_feasibility.md) · [结项决定](decision_log.md#r14-ms-09)
 
-**保管方交付更新（2026-12-03）。** 已按 POLICY-STUDY-02 完成分配与封存：训练 38 组／992 段、固定开发 11／150、独立校准 8／90、代表性测试 40／547、困难测试 4／64，隔离 1 个单元。1,843 段均完成同家族双 AI 判读，开发包 4,928 项中有 52 项屏蔽。开发包、审计回执和封存回执的指纹已由 Astra 复验。[数据报告](data_report.md) · [锁定回执清单](policy-study-v1/data-lock-v1.0/SHA256SUMS)
+**保管方交付更新（2026-12-14）。** 数据窗口已完成 `POLICY-STUDY-DEV/1.1` 单轮训练补强与跨家族第三判复核：训练集扩至 136 组／1,968 段（保留原 38 组／992 段，新增既有组无标签线索补段 49 段及 2010–2024 年盲查隔离公文 98 组／927 段），固定开发 11／150、独立校准 8／90 及两类封存测试队列（40／547、4／64）逐行不变。全包 8,832 项中 8,676 项（98.23%）双判一致，156 项屏蔽；OpenAI 家族 `gpt-6-luna` 完成 703／761 目标行独立盲判复核。Astra 已独立复算全部计数与批次指纹。[数据报告](data_report.md) · [第一阶段盘点](policy-study-v1/enrichment-v1.1/SHA256SUMS) · [锁定回执 1.1](policy-study-v1/data-lock-v1.1/SHA256SUMS)
 
 | 工作项 | 当前证据／状态 | 下一责任人及交付 |
 |---|---|---|
@@ -15,14 +15,14 @@
 | 2026 共同覆盖盘点 | v0.1、v0.2 均已签收；两层补查新增合格事件 0 | 截至 11 月 25 日已查栏目无共同层，与 2025 分年报告。[补框审查](../round14-multisource/data/frame-2026-v0.2/review.md) |
 | 2025 共同覆盖盘点 | 248 件、247 组，唯一共同层扣已知暴露及未决碰撞后 P/S/N 为 1／2／55；每来源等量训练容量 0 | 已签收为有界描述性编目；2024 门槛未触发。[分层容量](../round14-multisource/data/frame-2025-v0.1/coverage_and_capacity.json) |
 | S 来源边界 | 先导开场／答复共 3 组；2025 年框另核余力军、万拥华两场完整答复，张智归原开发侧组 | 归档体裁依据、轮次、暴露与关联，按各年度分母计数 |
-| 模型工程 | BERT、MacBERT 底座及句对对照已锁，21 项工程测试通过。DEV/1.0 单来源预检与审计回执逐项相符。[模型回执](training_report.md) · [预检](policy-study-v1/preflight-v1.0/summary.md) | 正式拟合暂缓，`verify_release` 对 POLICY-STUDY-03 拒绝放行。可继续工程与合成测试，待 DEV/1.1 再预检 |
-| 固定公文来源预审 | 105 件、105 事件，合并高度近重复后为 103 个互斥用途单元；附件处置后为 102 个，开发侧 49、独立侧 52、隔离 1。[预审摘要](policy-prestudy-v0.1/review.md) | 用途已全部分配并锁包。校准集四维正组为 1／0／1／1，阈值全为空；训练 E／A／C 支持不足。按 POLICY-STUDY-03 补强训练侧一轮。[清单指纹](policy-prestudy-v0.1/SHA256SUMS) |
+| 模型工程 | BERT、MacBERT 底座及句对对照已锁，21 项 R14 测试与 11 项单来源测试通过。DEV/1.0 预检已归档。[模型交接](policy-study-v1/model_window_handoff.md) · [DEV/1.0 预检](policy-study-v1/preflight-v1.0/summary.md) | 正式拟合仍暂缓（`verify_release` 拦截）。待同步 `POLICY-STUDY/1.1` 哈希（`7cd75523...`）并交付 `preflight-v1.1/` 后由 Astra 放行 |
+| 固定公文研究（1.1 定稿） | 2025–2026 框 102 个单元（开发 49、独立 52、隔离 1）加 2010–2024 隔离训练组件 98 个。`POLICY-STUDY/1.1` 与 `POLICY-QUOTA/1.1` 已签发。[协议 1.1](policy-study-v1/protocol_v1.1.md) | `R` 定为唯一主终点维度，`C / A / E` 定为探索性维度；待数据窗口回填 `policy-dev-v1.1-audit.json` 的 1.1 协议／配额哈希 |
 | 历史证据 | 208 件历史暴露身份已登记，含早期 23 段所属 15 组、R13 新批 10 组、旧 R14 49 组及其中 37 个先导组。原 238 段继续封存。[历史覆盖审计](../round14-multisource/data/pilot-v0.1/history/exposure_audit.json) | 保管方已交候选绑定的来源盲查回执。[隔离回执](policy-custodian-return-v0.1/isolation_receipt.json) |
 | 原三来源独立批 | 2025 年 218 个组在可比历史范围未见碰撞，已证实独立的组为 0。正式测试 0 行 | 原 238 段继续封存；未来获盲比对回执仍不能补足单一公文组的容量 |
 | 生产决定 | R11 继续作历史参照，新模型没有三来源独立比较结果 | 本轮不作生产候选提名 |
 
 工程实物位于 `round14-multisource/`，旧 R14 归档在 `round14-20261125/`。既有任务单与矩阵用于复核原设计；科研决定以正式日志为准。[冻结协议](research_protocol.md) · [决策日志](decision_log.md)
 
-**最近核验。** 12 月 3 日，Astra 在提交 `0e7eff0` 上复核定稿协议、配额清单、锁定回执 3 项、预检 2 项及本地开发包字节，指纹全部相符。另由开发包独立复算用途、分组、掩码与四维支持，结果与回执一致，并确认 `verify_release` 对现有决定均拒绝放行。11 月 30 日的共享预审包与 21 项合成测试核验见前版记录；11 月 29 日的三来源编目验收另见 [R14-MS-09](decision_log.md#r14-ms-09)。
+**最近核验。** 12 月 14 日，Astra 复核 `enrichment-v1.1`（4 项）、`data-lock-v1.1`（4 项）与本地 `policy-dev-v1.1.jsonl`（`e706c4f1...`）指纹，独立复算 2,208 行白名单、与 `DEV/1.0` 的逐字节继承关系、跨用途零重叠、四维支持度、三种子 369 批排序对与跨家族确认率上下界，全部吻合；签发 `POLICY-STUDY/1.1`（`7cd75523...`）与 `POLICY-QUOTA/1.1`（`1f5a3cd2...`），并验证 `load_anchors` 通过、`verify_release` 继续拒绝未放行拟合。12 月 3 日 `DEV/1.0` 复核见 [POLICY-STUDY-03](decision_log.md#policy-study-03)；11 月 29 日三来源编目验收见 [R14-MS-09](decision_log.md#r14-ms-09)。
 
 **Git 交接核验（2026-11-25）。** 任务文件提交为 `4d6e27b8e9c6c5e75091862a0a9cdc720b022c0e`。Astra 在独立检出复核了正式入口、兼容日志和冻结协议指纹，重跑 14 项合成测试通过。数据 Sol 在共享工作区确认交接分支 HEAD 为 `ab887bd0777bf06d77af0e90897eedf758d4a08f`，可读取当前数据任务单。[数据包增量汇总](../round14-multisource/data/pilot-v0.2/aggregation.json)

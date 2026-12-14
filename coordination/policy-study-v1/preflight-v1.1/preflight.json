@@ -1,0 +1,395 @@
+{
+  "study": "POLICY-STUDY/1.1",
+  "expected_fits": 12,
+  "assets": {
+    "B": {
+      "repository": "google-bert/bert-base-chinese",
+      "revision": "8f23c25b06e129b6c986331a13d8d025a92cf0ea",
+      "files": {
+        "config.json": "88af762cfb15fa9ce183c84dcbfdc9d635196ba635dfe81f265fdd21d67f4c4c",
+        "model.safetensors": "3404a1ffd8da507042e8161013ba2a4fc49858b4e3f8fbf5ce5724f94883aec3",
+        "tokenizer.json": "55c5edcfb8936895e019b2d8f97dcb547734f25b29f95009155f4c8c15649aae",
+        "tokenizer_config.json": "0f6d13e6f4da6f9e24f22ada6bc3be571123d858d7c0c05a8a7cd55a9c23c2e8",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      }
+    },
+    "M": {
+      "repository": "hfl/chinese-macbert-base",
+      "revision": "a986e004d2a7f2a1c2f5a3edef4e20604a974ed1",
+      "files": {
+        "added_tokens.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "config.json": "648c8a2b51c12551f94bae19a66c21a59c9bd8aa0ebb99f2a0af7236cdb99daa",
+        "pytorch_model.bin": "db0506d985574b80c33eec1cf13bd4c130585568753175871095ca13dbad9e23",
+        "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "tokenizer.json": "53ff61207898738bbdc000f38abebef01041c8d23b6270c11855fc692d0a3ad6",
+        "tokenizer_config.json": "61785aeaba176fba6d6489f27dccfd2ddee6aee2af0e590451cab7d8b57e0874",
+        "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      }
+    }
+  },
+  "anchors": {
+    "R": "具体风险或压力下的防损、预警、避险、遏制扩散、维持关键功能或相应能力缺口",
+    "C": "已发生或预案明确设定的损害、受困或功能受损，与救治、解困、替代、修复、恢复支持或恢复状态相连",
+    "A": "可识别的风险模式、持续压力、资源约束或需求结构变化，引发具体制度、组织、资源配置或运行调整",
+    "E": "具体风险、恢复或适应情境中，目标段向可辨认受众独立提供避险、救助获取、释疑、稳定预期、鼓舞信心或动员功能"
+  },
+  "protocol_sha256": "7cd75523a89352f8af1ffe57728fd07ec131c38061770d78fb6831b7e5376412",
+  "package_version": "POLICY-STUDY-DEV/1.1",
+  "package_sha256": "e706c4f120c77cac6c27e4c3a8a2380a52ed56c97acdb60d931a43cc305c1459",
+  "data_audit_sha256": "4032179e71194a8ad8ddfb4ae55ed2f16da05c0b445c9eed923036578b865795",
+  "custodian_isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "independent_test_seal_receipt_sha256": "687d5d0d1548c905a90eee889166fd1e1836eeafc1c92a229b3cd0f0ce44b746",
+  "code": {
+    "contract.py": "e92a29ad97cae0fbd9055d2ab3a4ab1ea386c3e6e489c571cec8be6793d3ab2b",
+    "windows.py": "b6d90cd664069c36dd24216909ac313de6314697deaa7f0f4f155592a4bbd14f",
+    "modeling.py": "9ae62505718b5602f5b016ef588b2ae46d273e4b1a497c5bb4368fe68d82934b",
+    "evaluation.py": "8059b7835f9ba60859802e8747194a244630f9490807b1dfad599662233e4566",
+    "run.py": "d09b7e15bd04230a4821a83f98910ba4f296f479cf7e8129f99d18d0241bd53d",
+    "base-lock.json": "7e3f855cb976e9faeb6803d3d1e0a83fa8c7a119fc479e5f1e99f6cc15a639a9"
+  },
+  "coverage": {
+    "P/train": {
+      "targets": 1968,
+      "groups": 136,
+      "max_targets_per_group": 37,
+      "labels": {
+        "R": {
+          "positive": 215,
+          "negative": 1698,
+          "unknown": 55
+        },
+        "C": {
+          "positive": 92,
+          "negative": 1851,
+          "unknown": 25
+        },
+        "A": {
+          "positive": 58,
+          "negative": 1867,
+          "unknown": 43
+        },
+        "E": {
+          "positive": 12,
+          "negative": 1937,
+          "unknown": 19
+        }
+      },
+      "label_groups": {
+        "R": {
+          "positive": 60,
+          "negative": 134,
+          "unknown": 33
+        },
+        "C": {
+          "positive": 27,
+          "negative": 136,
+          "unknown": 17
+        },
+        "A": {
+          "positive": 33,
+          "negative": 136,
+          "unknown": 28
+        },
+        "E": {
+          "positive": 9,
+          "negative": 136,
+          "unknown": 15
+        }
+      }
+    },
+    "P/dev": {
+      "targets": 150,
+      "groups": 11,
+      "max_targets_per_group": 16,
+      "labels": {
+        "R": {
+          "positive": 19,
+          "negative": 126,
+          "unknown": 5
+        },
+        "C": {
+          "positive": 1,
+          "negative": 148,
+          "unknown": 1
+        },
+        "A": {
+          "positive": 3,
+          "negative": 146,
+          "unknown": 1
+        },
+        "E": {
+          "positive": 5,
+          "negative": 145,
+          "unknown": 0
+        }
+      },
+      "label_groups": {
+        "R": {
+          "positive": 7,
+          "negative": 11,
+          "unknown": 4
+        },
+        "C": {
+          "positive": 1,
+          "negative": 11,
+          "unknown": 1
+        },
+        "A": {
+          "positive": 2,
+          "negative": 11,
+          "unknown": 1
+        },
+        "E": {
+          "positive": 1,
+          "negative": 10,
+          "unknown": 0
+        }
+      }
+    },
+    "P/calibration": {
+      "targets": 90,
+      "groups": 8,
+      "max_targets_per_group": 16,
+      "labels": {
+        "R": {
+          "positive": 3,
+          "negative": 84,
+          "unknown": 3
+        },
+        "C": {
+          "positive": 0,
+          "negative": 89,
+          "unknown": 1
+        },
+        "A": {
+          "positive": 1,
+          "negative": 87,
+          "unknown": 2
+        },
+        "E": {
+          "positive": 1,
+          "negative": 88,
+          "unknown": 1
+        }
+      },
+      "label_groups": {
+        "R": {
+          "positive": 1,
+          "negative": 7,
+          "unknown": 3
+        },
+        "C": {
+          "positive": 0,
+          "negative": 8,
+          "unknown": 1
+        },
+        "A": {
+          "positive": 1,
+          "negative": 7,
+          "unknown": 2
+        },
+        "E": {
+          "positive": 1,
+          "negative": 7,
+          "unknown": 1
+        }
+      }
+    }
+  },
+  "sources": {
+    "P": {
+      "batches": {
+        "13": {
+          "anchor_pair_exposures": [
+            5739,
+            5829,
+            5775,
+            5847
+          ],
+          "effective_anchor_pair_exposures": [
+            4884,
+            3386,
+            2138,
+            568
+          ],
+          "rank_comparisons": [
+            8302,
+            3948,
+            2455,
+            532
+          ],
+          "dimension_active_batches": [
+            314,
+            214,
+            137,
+            36
+          ],
+          "dimension_skipped_batches": [
+            55,
+            155,
+            232,
+            333
+          ],
+          "empty_batches": 18,
+          "max_targets_from_same_group_in_batch": 3
+        },
+        "29": {
+          "anchor_pair_exposures": [
+            5739,
+            5829,
+            5775,
+            5847
+          ],
+          "effective_anchor_pair_exposures": [
+            4968,
+            3170,
+            2018,
+            572
+          ],
+          "rank_comparisons": [
+            8387,
+            3889,
+            2442,
+            536
+          ],
+          "dimension_active_batches": [
+            319,
+            201,
+            129,
+            36
+          ],
+          "dimension_skipped_batches": [
+            50,
+            168,
+            240,
+            333
+          ],
+          "empty_batches": 22,
+          "max_targets_from_same_group_in_batch": 3
+        },
+        "47": {
+          "anchor_pair_exposures": [
+            5739,
+            5829,
+            5775,
+            5847
+          ],
+          "effective_anchor_pair_exposures": [
+            4918,
+            3318,
+            2226,
+            569
+          ],
+          "rank_comparisons": [
+            8403,
+            3919,
+            2482,
+            533
+          ],
+          "dimension_active_batches": [
+            316,
+            210,
+            142,
+            36
+          ],
+          "dimension_skipped_batches": [
+            53,
+            159,
+            227,
+            333
+          ],
+          "empty_batches": 14,
+          "max_targets_from_same_group_in_batch": 3
+        }
+      },
+      "windows": {
+        "train": {
+          "windows_per_target": {
+            "1": 1966,
+            "2": 2
+          },
+          "targets": 1968,
+          "total_windows": 1970,
+          "target_characters": 261524,
+          "section": {
+            "total_characters": 16208,
+            "kept_characters": 16208,
+            "share": 1.0
+          },
+          "title": {
+            "total_characters": 64842,
+            "kept_characters": 64842,
+            "share": 1.0
+          },
+          "previous_same_section": {
+            "total_characters": 202442,
+            "kept_characters": 185289,
+            "share": 0.9152695586884144
+          },
+          "next_same_section": {
+            "total_characters": 199196,
+            "kept_characters": 138460,
+            "share": 0.6950942790015864
+          }
+        },
+        "dev": {
+          "windows_per_target": {
+            "1": 149,
+            "2": 1
+          },
+          "targets": 150,
+          "total_windows": 151,
+          "target_characters": 25282,
+          "section": {
+            "total_characters": 955,
+            "kept_characters": 955,
+            "share": 1.0
+          },
+          "title": {
+            "total_characters": 5476,
+            "kept_characters": 5476,
+            "share": 1.0
+          },
+          "previous_same_section": {
+            "total_characters": 19979,
+            "kept_characters": 17625,
+            "share": 0.8821762850993543
+          },
+          "next_same_section": {
+            "total_characters": 21143,
+            "kept_characters": 11307,
+            "share": 0.5347869271153574
+          }
+        },
+        "calibration": {
+          "windows_per_target": {
+            "1": 90
+          },
+          "targets": 90,
+          "total_windows": 90,
+          "target_characters": 11258,
+          "section": {
+            "total_characters": 496,
+            "kept_characters": 496,
+            "share": 1.0
+          },
+          "title": {
+            "total_characters": 2639,
+            "kept_characters": 2639,
+            "share": 1.0
+          },
+          "previous_same_section": {
+            "total_characters": 8874,
+            "kept_characters": 8561,
+            "share": 0.9647284201036737
+          },
+          "next_same_section": {
+            "total_characters": 8578,
+            "kept_characters": 6106,
+            "share": 0.7118209372814176
+          }
+        }
+      }
+    }
+  }
+}

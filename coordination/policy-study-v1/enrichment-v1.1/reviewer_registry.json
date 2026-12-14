@@ -1,0 +1,70 @@
+{
+  "cross_family_third_reviewer_planned": {
+    "cli_verified": true,
+    "engine_family": "OpenAI GPT (via codex exec CLI)",
+    "model_tuning": "model_reasoning_effort=low; mcp_servers={}; read-only ephemeral session",
+    "requested_model_slug": "gpt-6-luna"
+  },
+  "date": "2026-12-07",
+  "dev_v1_0": {
+    "development": {
+      "gemini_flash": {
+        "distinct_model_tiers": true,
+        "distinct_session_count": 105,
+        "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+        "invocation_utc_range": [
+          "2026-11-30T13:44:05+00:00",
+          "2026-12-01T00:01:47.452200+00:00"
+        ],
+        "platform": "Antigravity run_workflow agent()",
+        "recorded_model_label": "gemini-flash (Antigravity workflow)",
+        "requested_model_tier": "flash",
+        "same_model_family": true
+      },
+      "gemini_pro": {
+        "distinct_model_tiers": true,
+        "distinct_session_count": 106,
+        "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+        "invocation_utc_range": [
+          "2026-12-01T00:00:34+00:00",
+          "2026-12-03T02:06:28.840348+00:00"
+        ],
+        "platform": "Antigravity run_workflow agent()",
+        "recorded_model_label": "gemini-pro (Antigravity workflow)",
+        "requested_model_tier": "pro",
+        "same_model_family": true
+      }
+    },
+    "independent": {
+      "gemini_flash": {
+        "distinct_model_tiers": true,
+        "distinct_session_count": 52,
+        "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+        "invocation_utc_range": [
+          "2026-11-30T14:06:43.812990+00:00",
+          "2026-12-01T00:08:02.690081+00:00"
+        ],
+        "platform": "Antigravity run_workflow agent()",
+        "recorded_model_label": "gemini-flash (Antigravity workflow)",
+        "requested_model_tier": "flash",
+        "same_model_family": true
+      },
+      "gemini_pro": {
+        "distinct_model_tiers": true,
+        "distinct_session_count": 52,
+        "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+        "invocation_utc_range": [
+          "2026-12-02T15:12:16.833102+00:00",
+          "2026-12-03T02:05:25.031970+00:00"
+        ],
+        "platform": "Antigravity run_workflow agent()",
+        "recorded_model_label": "gemini-pro (Antigravity workflow)",
+        "requested_model_tier": "pro",
+        "same_model_family": true
+      }
+    }
+  },
+  "prompt_sha256": "18805d9753e411d47f774393aeb69ddcbc648122cd48b1534199e48eec8de2e8",
+  "prompt_version": "R14-MS-pilot-reference/0.1",
+  "registry_version": "POLICY-REVIEWER-REGISTRY/1.1"
+}

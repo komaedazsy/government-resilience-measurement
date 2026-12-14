@@ -12,19 +12,20 @@ from transformers import BertConfig, BertModel, BertTokenizerFast
 
 import contract
 import run as policy_run
-from contract import (ARMS, DIMENSIONS, EXPECTED_FITS, LEGACY_R14_PROTOCOL_HASH, SEEDS, SOURCES,
-                      STUDY_VERSION, batches, blind_rows, development_rows, load_anchors,
-                      lock_for_batch, read_json, read_rows, sha256, verify_decision,
+from contract import (ARMS, BATCH_SIZE, DIMENSIONS, EXPECTED_FITS, LEGACY_R14_PROTOCOL_HASH, SEEDS,
+                      SOURCES, STUDY_VERSION, batch_summary, batches, blind_rows, development_rows,
+                      load_anchors, lock_for_batch, read_json, read_rows, sha256, verify_decision,
                       verify_release, write_json, write_rows)
 from evaluation import (calibration, design_weight, metrics, paired_bootstrap, policy_macro_ap,
-                        policy_macro_ap_summary, validate_prediction_ids)
+                        policy_macro_ap_summary, policy_primary_and_macro_ap_summary,
+                        validate_prediction_ids)
 from fetch_bases import KNOWN_FILES, verify_base_dir
 from modeling import WorkingModel, objective, reduce_windows
 from windows import WindowBuilder
 
 
 ROOT = Path(__file__).resolve().parents[3]
-FINAL_PROTOCOL = ROOT / "coordination/policy-study-v1/protocol.md"
+FINAL_PROTOCOL = ROOT / "coordination/policy-study-v1/protocol_v1.1.md"
 DRAFT_PROTOCOL = ROOT / "coordination/policy-study-v1/protocol_draft.md"
 LEGACY_PROTOCOL = ROOT / "coordination/research_protocol.md"
 
@@ -73,7 +74,29 @@ class PolicyContractTests(unittest.TestCase):
         self.assertEqual(ARMS, ("B", "M", "S-rank", "S-bce"))
         self.assertEqual(SEEDS, (13, 29, 47))
         self.assertEqual(EXPECTED_FITS, 12)
+        self.assertEqual(STUDY_VERSION, "POLICY-STUDY/1.1")
         self.assertEqual(contract.LOCKED_PROTOCOL_HASH, sha256(FINAL_PROTOCOL))
+
+    def test_default_protocol_cli_points_to_v11(self):
+        with mock.patch("sys.argv", [
+            "run.py", "audit", "--out", "out.json", "--bert", "b", "--macbert", "m",
+            "--assets", "a.json", "--data", "d.jsonl", "--audit", "audit.json",
+        ]):
+            parsed = policy_run.parse_args()
+        self.assertEqual(parsed.protocol, FINAL_PROTOCOL)
+
+    def test_batch_summary_tracks_active_and_skipped_batches(self):
+        rows = [make_row(i, split="train") for i in range(16)]
+        by_id = {r["target_id"]: r for r in rows}
+        plan = [(batch, lock_for_batch(batch, by_id)) for batch in batches(rows, 13)]
+        summary = batch_summary(plan, by_id)
+        total_batches = len(plan)
+        self.assertEqual(
+            [a + s for a, s in zip(summary["dimension_active_batches"],
+                                   summary["dimension_skipped_batches"], strict=True)],
+            [total_batches] * 4,
+        )
+        self.assertEqual(summary["dimension_active_batches"], [total_batches] * 4)
 
     def test_draft_anchors_match_v132_and_formal_guards_refuse_draft_and_legacy(self):
         draft_anchors = load_anchors(DRAFT_PROTOCOL, allow_draft=True)
@@ -238,6 +261,19 @@ class PolicyEvaluationAndModelTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "R/C/A/E"):
             policy_macro_ap({"R": 0.5, "C": 0.5})
+
+        side_by_side = policy_primary_and_macro_ap_summary({"R": 0.85, "C": None, "A": 0.65, "E": None})
+        self.assertEqual(side_by_side["primary_dimension"], "R")
+        self.assertEqual(side_by_side["primary_denominator"], 1)
+        self.assertAlmostEqual(side_by_side["primary_macro_ap"], 0.85)
+        self.assertEqual(side_by_side["exploratory_dimensions"], ["C", "A", "E"])
+        self.assertEqual(side_by_side["exploratory_aps"], {"C": None, "A": 0.65, "E": None})
+        self.assertIsNone(side_by_side["strict_4dim_macro_ap"])
+        self.assertEqual(side_by_side["strict_4dim_summary"]["na_dimensions"], ["C", "E"])
+
+        missing_primary = policy_primary_and_macro_ap_summary([None, 0.5, 0.4, 0.3])
+        self.assertIsNone(missing_primary["primary_macro_ap"])
+        self.assertIsNone(missing_primary["strict_4dim_macro_ap"])
 
     def test_calibration_metrics_weights_and_bootstrap(self):
         cal = calibration([1, 0, 1, 0], [0.79, 0.2, 0.8, 0.1], list("abcd"))

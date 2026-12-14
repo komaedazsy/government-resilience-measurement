@@ -211,6 +211,23 @@ def policy_macro_ap_summary(ap_by_dim):
                 estimable_mean_descriptive=descriptive)
 
 
+def policy_primary_and_macro_ap_summary(ap_by_dim, primary_dim="R"):
+    """Side-by-side summary for POLICY-STUDY/1.1: primary R AP (denom=1) and strict 4-dim macro AP."""
+    if primary_dim not in DIMENSIONS:
+        raise ValueError(f"unknown primary dimension: {primary_dim}")
+    normalized = _normalize_dim_aps(ap_by_dim)
+    exploratory = [dim for dim in DIMENSIONS if dim != primary_dim]
+    return dict(
+        primary_dimension=primary_dim,
+        primary_macro_ap=normalized[primary_dim],
+        primary_denominator=1,
+        exploratory_dimensions=exploratory,
+        exploratory_aps={dim: normalized[dim] for dim in exploratory},
+        strict_4dim_macro_ap=policy_macro_ap(normalized),
+        strict_4dim_summary=policy_macro_ap_summary(normalized),
+    )
+
+
 def evaluate_cell(references, predictions, threshold, representative):
     """Score one dimension on the custodian side using already frozen predictions."""
     ids = [row["opaque_eval_id"] for row in references]

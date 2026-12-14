@@ -547,7 +547,7 @@ def parse_args():
         cmd.add_argument("--out", type=Path, required=True)
         if name != "combine":
             cmd.add_argument("--protocol", type=Path,
-                             default=ROOT / "coordination/policy-study-v1/protocol.md")
+                             default=ROOT / "coordination/policy-study-v1/protocol_v1.1.md")
             for key in ("bert", "macbert", "assets"):
                 cmd.add_argument(f"--{key}", type=Path, required=True)
         if name != "predict":

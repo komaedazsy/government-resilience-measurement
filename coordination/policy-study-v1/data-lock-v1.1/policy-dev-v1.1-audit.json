@@ -1,0 +1,546 @@
+{
+  "actual_max_train_targets_per_group": 37,
+  "actual_purpose_counts": {
+    "fixed_development": 11,
+    "independent_calibration": 8,
+    "independent_challenge_test": 4,
+    "independent_representative_test": 40,
+    "isolated": 1,
+    "train_existing_2025_2026": 38,
+    "train_pre2025_isolated": 98,
+    "train_total": 136
+  },
+  "augmentation_provenance_manifest_sha256": "202a5e05b3d8fe51d1ea12be1aec49d0a89d5d9e5e5b3ab330ef7b8b9c71a85d",
+  "cross_family_third_review_audit_sha256": "09f8c8e62f0e343a7f714ce2856a26bac1b75d278018815ec5c106471d20a11b",
+  "cross_split_overlap_groups": 0,
+  "custodian_isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "date": "2026-12-07",
+  "decision_id": "POLICY-STUDY-04",
+  "dev_and_calibration_byte_identical_to_v1_0_except_version": true,
+  "development_dimension_support": {
+    "calibration": {
+      "dimensions": {
+        "A": {
+          "mask_reasons": {
+            "disagreement": 1,
+            "invalid_review": 1
+          },
+          "max_positive_share": 1.0,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 5,
+          "negative_support_groups": 7,
+          "negative_targets": 87,
+          "pending_only_group_classification": 2,
+          "pending_targets": 2,
+          "positive_groups": 1,
+          "positive_targets": 1
+        },
+        "C": {
+          "mask_reasons": {
+            "invalid_review": 1
+          },
+          "max_positive_share": null,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 7,
+          "negative_support_groups": 8,
+          "negative_targets": 89,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 0,
+          "positive_targets": 0
+        },
+        "E": {
+          "mask_reasons": {
+            "invalid_review": 1
+          },
+          "max_positive_share": 1.0,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 6,
+          "negative_support_groups": 7,
+          "negative_targets": 88,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 1,
+          "positive_targets": 1
+        },
+        "R": {
+          "mask_reasons": {
+            "disagreement": 2,
+            "invalid_review": 1
+          },
+          "max_positive_share": 1.0,
+          "minimum_group_support_met": false,
+          "negative_only_groups": 4,
+          "negative_support_groups": 7,
+          "negative_targets": 84,
+          "pending_only_group_classification": 3,
+          "pending_targets": 3,
+          "positive_groups": 1,
+          "positive_targets": 3
+        }
+      },
+      "groups": 8,
+      "max_targets_per_group": 16,
+      "rows_with_two_traces": 90,
+      "targets": 90
+    },
+    "dev": {
+      "dimensions": {
+        "A": {
+          "mask_reasons": {
+            "disagreement": 1
+          },
+          "max_positive_share": 0.666667,
+          "negative_only_groups": 8,
+          "negative_support_groups": 11,
+          "negative_targets": 146,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 2,
+          "positive_targets": 3
+        },
+        "C": {
+          "mask_reasons": {
+            "disagreement": 1
+          },
+          "max_positive_share": 1.0,
+          "negative_only_groups": 9,
+          "negative_support_groups": 11,
+          "negative_targets": 148,
+          "pending_only_group_classification": 1,
+          "pending_targets": 1,
+          "positive_groups": 1,
+          "positive_targets": 1
+        },
+        "E": {
+          "mask_reasons": {},
+          "max_positive_share": 1.0,
+          "negative_only_groups": 10,
+          "negative_support_groups": 10,
+          "negative_targets": 145,
+          "pending_only_group_classification": 0,
+          "pending_targets": 0,
+          "positive_groups": 1,
+          "positive_targets": 5
+        },
+        "R": {
+          "mask_reasons": {
+            "disagreement": 4,
+            "invalid_review": 1
+          },
+          "max_positive_share": 0.526316,
+          "negative_only_groups": 3,
+          "negative_support_groups": 11,
+          "negative_targets": 126,
+          "pending_only_group_classification": 1,
+          "pending_targets": 5,
+          "positive_groups": 7,
+          "positive_targets": 19
+        }
+      },
+      "groups": 11,
+      "max_targets_per_group": 16,
+      "rows_with_two_traces": 150,
+      "targets": 150
+    },
+    "train": {
+      "dimensions": {
+        "A": {
+          "mask_reasons": {
+            "both_pending": 1,
+            "disagreement": 41,
+            "invalid_review": 1
+          },
+          "max_positive_share": 0.12069,
+          "negative_only_groups": 90,
+          "negative_support_groups": 136,
+          "negative_targets": 1867,
+          "pending_only_group_classification": 13,
+          "pending_targets": 43,
+          "positive_groups": 33,
+          "positive_targets": 58
+        },
+        "C": {
+          "mask_reasons": {
+            "disagreement": 25
+          },
+          "max_positive_share": 0.228261,
+          "negative_only_groups": 102,
+          "negative_support_groups": 136,
+          "negative_targets": 1851,
+          "pending_only_group_classification": 7,
+          "pending_targets": 25,
+          "positive_groups": 27,
+          "positive_targets": 92
+        },
+        "E": {
+          "mask_reasons": {
+            "both_pending": 2,
+            "disagreement": 17
+          },
+          "max_positive_share": 0.166667,
+          "negative_only_groups": 117,
+          "negative_support_groups": 136,
+          "negative_targets": 1937,
+          "pending_only_group_classification": 10,
+          "pending_targets": 19,
+          "positive_groups": 9,
+          "positive_targets": 12
+        },
+        "R": {
+          "mask_reasons": {
+            "both_pending": 8,
+            "disagreement": 46,
+            "invalid_review": 1
+          },
+          "max_positive_share": 0.097674,
+          "negative_only_groups": 66,
+          "negative_support_groups": 134,
+          "negative_targets": 1698,
+          "pending_only_group_classification": 10,
+          "pending_targets": 55,
+          "positive_groups": 60,
+          "positive_targets": 215
+        }
+      },
+      "groups": 136,
+      "max_targets_per_group": 37,
+      "rows_with_two_traces": 1968,
+      "targets": 1968
+    }
+  },
+  "development_mask_reason_totals": {
+    "both_pending": 11,
+    "disagreement": 138,
+    "invalid_review": 7
+  },
+  "enrichment_stage1_sha256sums_sha256": "6b7efe1bd5ae3c37d33b969654f3ed2134a00580e8dcc820ba9872521576b7c4",
+  "final_grouping_manifest_sha256": "3a3dc96e68e7d73ad4b9f84526f174d72869eafc64b8ab68a2d0df699e52fe74",
+  "fitting_authorized": false,
+  "independent_test_queues_unchanged": true,
+  "independent_test_seal_receipt_sha256": "687d5d0d1548c905a90eee889166fd1e1836eeafc1c92a229b3cd0f0ce44b746",
+  "original_238_holdout_collisions": 0,
+  "package_readable_path": "data/temporary/policy-study-v1/policy-dev-v1.1.jsonl",
+  "package_sha256": "e706c4f120c77cac6c27e4c3a8a2380a52ed56c97acdb60d931a43cc305c1459",
+  "package_version": "POLICY-STUDY-DEV/1.1",
+  "pre2025_cross_check_collisions_excluded": {
+    "protected_64_exact": 1
+  },
+  "pre2025_isolation_receipt_sha256": "d0ff14c34d3b46eb2fad1408e214d7070e52ca2b1f43397f8096e9d6a235a5a2",
+  "protocol_binding_note": "Bound to Astra-signed POLICY-STUDY/1.1 protocol and POLICY-QUOTA/1.1 quota plan under POLICY-STUDY-04.",
+  "protocol_sha256": "7cd75523a89352f8af1ffe57728fd07ec131c38061770d78fb6831b7e5376412",
+  "quota_plan_sha256": "1f5a3cd22ee09e1de66a027ff2306d9a74e628f01c30fbcba4fb1c64fd85c7a9",
+  "receipt_version": "POLICY-DATA-AUDIT/1.1",
+  "requirement_2_training_thresholds": {
+    "A": {
+      "max_positive_share": 0.12069,
+      "passes_8_20_050_threshold": true,
+      "positive_groups": 33,
+      "positive_targets": 58
+    },
+    "C": {
+      "max_positive_share": 0.228261,
+      "passes_8_20_050_threshold": true,
+      "positive_groups": 27,
+      "positive_targets": 92
+    },
+    "E": {
+      "max_positive_share": 0.166667,
+      "passes_8_20_050_threshold": false,
+      "positive_groups": 9,
+      "positive_targets": 12
+    },
+    "R": {
+      "max_positive_share": 0.097674,
+      "passes_8_20_050_threshold": true,
+      "positive_groups": 60,
+      "positive_targets": 215
+    }
+  },
+  "requirement_3b_cross_family_third_review": {
+    "A": {
+      "consensus_negative_audited": 653,
+      "consensus_negative_confirmation_rate": 0.8973,
+      "consensus_positive_confirmation_rate": 0.6346,
+      "consensus_positive_total": 62,
+      "masked_items_audited": 46,
+      "masked_items_third_verdict_counts": {
+        "0": 27,
+        "1": 17,
+        "invalid": 2
+      },
+      "passes_070_confirmation_gate": false,
+      "positive_specific_agreement": 0.4521,
+      "third_clear_valid_on_negative": 594,
+      "third_clear_valid_on_positive": 52,
+      "third_confirmed_negative": 533,
+      "third_confirmed_positive": 33
+    },
+    "C": {
+      "consensus_negative_audited": 641,
+      "consensus_negative_confirmation_rate": 0.9899,
+      "consensus_positive_confirmation_rate": 0.561,
+      "consensus_positive_total": 93,
+      "masked_items_audited": 27,
+      "masked_items_third_verdict_counts": {
+        "0": 17,
+        "1": 5,
+        "invalid": 5
+      },
+      "passes_070_confirmation_gate": false,
+      "positive_specific_agreement": 0.6866,
+      "third_clear_valid_on_negative": 593,
+      "third_clear_valid_on_positive": 82,
+      "third_confirmed_negative": 587,
+      "third_confirmed_positive": 46
+    },
+    "E": {
+      "consensus_negative_audited": 723,
+      "consensus_negative_confirmation_rate": 0.9153,
+      "consensus_positive_confirmation_rate": 0.7333,
+      "consensus_positive_total": 18,
+      "masked_items_audited": 20,
+      "masked_items_third_verdict_counts": {
+        "0": 9,
+        "1": 8,
+        "invalid": 3
+      },
+      "passes_070_confirmation_gate": true,
+      "positive_specific_agreement": 0.2683,
+      "third_clear_valid_on_negative": 661,
+      "third_clear_valid_on_positive": 15,
+      "third_confirmed_negative": 605,
+      "third_confirmed_positive": 11
+    },
+    "R": {
+      "consensus_negative_audited": 461,
+      "consensus_negative_confirmation_rate": 0.9456,
+      "consensus_positive_confirmation_rate": 0.8447,
+      "consensus_positive_total": 237,
+      "masked_items_audited": 63,
+      "masked_items_third_verdict_counts": {
+        "0": 24,
+        "1": 29,
+        "invalid": 10
+      },
+      "passes_070_confirmation_gate": true,
+      "positive_specific_agreement": 0.8635,
+      "third_clear_valid_on_negative": 423,
+      "third_clear_valid_on_positive": 206,
+      "third_confirmed_negative": 400,
+      "third_confirmed_positive": 174
+    }
+  },
+  "requirement_4_recommended_dimension_roles": {
+    "A": {
+      "passes_cross_family_070_gate": false,
+      "passes_training_threshold": true,
+      "recommended_role_for_policy_study_1_1": "exploratory"
+    },
+    "C": {
+      "passes_cross_family_070_gate": false,
+      "passes_training_threshold": true,
+      "recommended_role_for_policy_study_1_1": "exploratory"
+    },
+    "E": {
+      "passes_cross_family_070_gate": true,
+      "passes_training_threshold": false,
+      "recommended_role_for_policy_study_1_1": "exploratory"
+    },
+    "R": {
+      "passes_cross_family_070_gate": true,
+      "passes_training_threshold": true,
+      "recommended_role_for_policy_study_1_1": "primary"
+    }
+  },
+  "review_method": {
+    "cross_family_third_reviewer": {
+      "covered_rows": 703,
+      "distinct_sessions": 105,
+      "model_family": "OpenAI GPT",
+      "platform": "codex exec CLI (ephemeral, read-only, mcp_servers={})",
+      "requested_model_slug": "gpt-6-luna",
+      "target_rows": 761
+    },
+    "independent_test_reference_support_released": false,
+    "primary_pair": {
+      "development": {
+        "gemini_flash": {
+          "distinct_model_tiers": true,
+          "distinct_session_count": 105,
+          "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+          "invocation_utc_range": [
+            "2026-11-30T13:44:05+00:00",
+            "2026-12-01T00:01:47.452200+00:00"
+          ],
+          "platform": "Antigravity run_workflow agent()",
+          "recorded_model_label": "gemini-flash (Antigravity workflow)",
+          "requested_model_tier": "flash",
+          "same_model_family": true
+        },
+        "gemini_pro": {
+          "distinct_model_tiers": true,
+          "distinct_session_count": 106,
+          "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+          "invocation_utc_range": [
+            "2026-12-01T00:00:34+00:00",
+            "2026-12-03T02:06:28.840348+00:00"
+          ],
+          "platform": "Antigravity run_workflow agent()",
+          "recorded_model_label": "gemini-pro (Antigravity workflow)",
+          "requested_model_tier": "pro",
+          "same_model_family": true
+        }
+      },
+      "independent": {
+        "gemini_flash": {
+          "distinct_model_tiers": true,
+          "distinct_session_count": 52,
+          "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+          "invocation_utc_range": [
+            "2026-11-30T14:06:43.812990+00:00",
+            "2026-12-01T00:08:02.690081+00:00"
+          ],
+          "platform": "Antigravity run_workflow agent()",
+          "recorded_model_label": "gemini-flash (Antigravity workflow)",
+          "requested_model_tier": "flash",
+          "same_model_family": true
+        },
+        "gemini_pro": {
+          "distinct_model_tiers": true,
+          "distinct_session_count": 52,
+          "exact_backend_checkpoint_id": "不可复原（Antigravity run_workflow 调度接口仅接受 tier 别名 flash/pro，未向客户端暴露底层精确模型版本号/快照日期）",
+          "invocation_utc_range": [
+            "2026-12-02T15:12:16.833102+00:00",
+            "2026-12-03T02:05:25.031970+00:00"
+          ],
+          "platform": "Antigravity run_workflow agent()",
+          "recorded_model_label": "gemini-pro (Antigravity workflow)",
+          "requested_model_tier": "pro",
+          "same_model_family": true
+        }
+      }
+    },
+    "prompt_sha256": "18805d9753e411d47f774393aeb69ddcbc648122cd48b1534199e48eec8de2e8",
+    "prompt_version": "R14-MS-pilot-reference/0.1",
+    "v11_train_aug_reference_sha256": "a91e58404aaf1fb2a8781d3fd4f57f3039dc5d45c0e705ad562347630f1941f4",
+    "v11_train_aug_session_counts": [
+      83,
+      84
+    ]
+  },
+  "train_group_cap": 48,
+  "train_seed_batch_precheck": {
+    "13": {
+      "anchor_pair_exposures": [
+        5739,
+        5829,
+        5775,
+        5847
+      ],
+      "dimension_skipped_batches": [
+        55,
+        155,
+        232,
+        333
+      ],
+      "dual_class_batches_per_dimension": [
+        314,
+        214,
+        137,
+        36
+      ],
+      "effective_anchor_pair_exposures": [
+        4884,
+        3386,
+        2138,
+        568
+      ],
+      "empty_batches": 18,
+      "max_targets_from_same_group_in_batch": 3,
+      "rank_comparisons": [
+        8302,
+        3948,
+        2455,
+        532
+      ],
+      "total_batches": 369
+    },
+    "29": {
+      "anchor_pair_exposures": [
+        5739,
+        5829,
+        5775,
+        5847
+      ],
+      "dimension_skipped_batches": [
+        50,
+        168,
+        240,
+        333
+      ],
+      "dual_class_batches_per_dimension": [
+        319,
+        201,
+        129,
+        36
+      ],
+      "effective_anchor_pair_exposures": [
+        4968,
+        3170,
+        2018,
+        572
+      ],
+      "empty_batches": 22,
+      "max_targets_from_same_group_in_batch": 3,
+      "rank_comparisons": [
+        8387,
+        3889,
+        2442,
+        536
+      ],
+      "total_batches": 369
+    },
+    "47": {
+      "anchor_pair_exposures": [
+        5739,
+        5829,
+        5775,
+        5847
+      ],
+      "dimension_skipped_batches": [
+        53,
+        159,
+        227,
+        333
+      ],
+      "dual_class_batches_per_dimension": [
+        316,
+        210,
+        142,
+        36
+      ],
+      "effective_anchor_pair_exposures": [
+        4918,
+        3318,
+        2226,
+        569
+      ],
+      "empty_batches": 14,
+      "max_targets_from_same_group_in_batch": 3,
+      "rank_comparisons": [
+        8403,
+        3919,
+        2482,
+        533
+      ],
+      "total_batches": 369
+    }
+  },
+  "v11_pre_label_seal_sha256": "d0ff14c34d3b46eb2fad1408e214d7070e52ca2b1f43397f8096e9d6a235a5a2",
+  "v1_0_package_sha256_preserved": "219d53a0ce896281a0d202f7946e50309063c79471cd72edfc57527b8912134f",
+  "verified_ai_consensus": true,
+  "verified_attachment_audit": true,
+  "verified_group_isolation": true,
+  "verified_single_source_policy": true
+}

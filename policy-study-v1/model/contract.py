@@ -1,4 +1,4 @@
-"""POLICY-STUDY/1.0 single-source policy identifiers, blinded fields and reproducible supervision."""
+"""POLICY-STUDY/1.1 single-source policy identifiers, blinded fields and reproducible supervision."""
 from collections import Counter, deque
 from dataclasses import dataclass
 from hashlib import file_digest, sha256 as digest_bytes
@@ -8,7 +8,7 @@ import random
 import re
 
 
-STUDY_VERSION = "POLICY-STUDY/1.0"
+STUDY_VERSION = "POLICY-STUDY/1.1"
 DIMENSIONS = ("R", "C", "A", "E")
 SOURCES = ("P",)
 ARMS = ("B", "M", "S-rank", "S-bce")
@@ -23,8 +23,8 @@ BLIND = frozenset((*TEXT, "opaque_eval_id"))
 # Closed R14 three-source protocol hash: explicitly rejected by single-source policy entry points.
 LEGACY_R14_PROTOCOL_HASH = "f0505d32152618c0ea2e2f3611c696513c4d0c09377a12bab69f5eb1b5534263"
 
-# POLICY-STUDY-01 binds the study design. A separate package decision authorizes fit.
-LOCKED_PROTOCOL_HASH = "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833"
+# POLICY-STUDY-04 binds the 1.1 study design. A separate package decision authorizes fit.
+LOCKED_PROTOCOL_HASH = "7cd75523a89352f8af1ffe57728fd07ec131c38061770d78fb6831b7e5376412"
 
 EPOCHS = 3
 BATCH_SIZE = 16
@@ -231,6 +231,7 @@ def batch_summary(plan, rows_by_id):
     pair_counts = [0] * 4
     valid_pairs = [0] * 4
     effective_exposures = [0] * 4
+    active = [0] * 4
     skipped = [0] * 4
     empty = 0
     max_same_group = 0
@@ -243,9 +244,12 @@ def batch_summary(plan, rows_by_id):
             valid_pairs[d] += len(pos) * len(neg)
             if pos and neg:
                 effective_exposures[d] += len(pos) + len(neg)
-            skipped[d] += int(not pos or not neg)
+                active[d] += 1
+            else:
+                skipped[d] += 1
     return dict(anchor_pair_exposures=pair_counts, effective_anchor_pair_exposures=effective_exposures,
                 rank_comparisons=valid_pairs,
+                dimension_active_batches=active,
                 dimension_skipped_batches=skipped, empty_batches=empty,
                 max_targets_from_same_group_in_batch=max_same_group)
 

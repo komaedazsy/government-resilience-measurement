@@ -1,0 +1,103 @@
+{
+  "audit_version": "POLICY-CROSS-FAMILY-THIRD-REVIEW/1.1",
+  "date": "2026-12-07",
+  "decision_id": "POLICY-STUDY-03",
+  "dimensions": {
+    "A": {
+      "consensus_negative_audited": 653,
+      "consensus_negative_confirmation_rate": 0.8973,
+      "consensus_positive_confirmation_rate": 0.6346,
+      "consensus_positive_total": 62,
+      "masked_items_audited": 46,
+      "masked_items_third_verdict_counts": {
+        "0": 27,
+        "1": 17,
+        "invalid": 2
+      },
+      "passes_070_confirmation_gate": false,
+      "positive_specific_agreement": 0.4521,
+      "third_clear_valid_on_negative": 594,
+      "third_clear_valid_on_positive": 52,
+      "third_confirmed_negative": 533,
+      "third_confirmed_positive": 33
+    },
+    "C": {
+      "consensus_negative_audited": 641,
+      "consensus_negative_confirmation_rate": 0.9899,
+      "consensus_positive_confirmation_rate": 0.561,
+      "consensus_positive_total": 93,
+      "masked_items_audited": 27,
+      "masked_items_third_verdict_counts": {
+        "0": 17,
+        "1": 5,
+        "invalid": 5
+      },
+      "passes_070_confirmation_gate": false,
+      "positive_specific_agreement": 0.6866,
+      "third_clear_valid_on_negative": 593,
+      "third_clear_valid_on_positive": 82,
+      "third_confirmed_negative": 587,
+      "third_confirmed_positive": 46
+    },
+    "E": {
+      "consensus_negative_audited": 723,
+      "consensus_negative_confirmation_rate": 0.9153,
+      "consensus_positive_confirmation_rate": 0.7333,
+      "consensus_positive_total": 18,
+      "masked_items_audited": 20,
+      "masked_items_third_verdict_counts": {
+        "0": 9,
+        "1": 8,
+        "invalid": 3
+      },
+      "passes_070_confirmation_gate": true,
+      "positive_specific_agreement": 0.2683,
+      "third_clear_valid_on_negative": 661,
+      "third_clear_valid_on_positive": 15,
+      "third_confirmed_negative": 605,
+      "third_confirmed_positive": 11
+    },
+    "R": {
+      "consensus_negative_audited": 461,
+      "consensus_negative_confirmation_rate": 0.9456,
+      "consensus_positive_confirmation_rate": 0.8447,
+      "consensus_positive_total": 237,
+      "masked_items_audited": 63,
+      "masked_items_third_verdict_counts": {
+        "0": 24,
+        "1": 29,
+        "invalid": 10
+      },
+      "passes_070_confirmation_gate": true,
+      "positive_specific_agreement": 0.8635,
+      "third_clear_valid_on_negative": 423,
+      "third_clear_valid_on_positive": 206,
+      "third_confirmed_negative": 400,
+      "third_confirmed_positive": 174
+    }
+  },
+  "independent_test_rows_touched": 0,
+  "package_version": "POLICY-STUDY-DEV/1.1",
+  "prompt_sha256": "18805d9753e411d47f774393aeb69ddcbc648122cd48b1534199e48eec8de2e8",
+  "prompt_version": "R14-MS-pilot-reference/0.1",
+  "selection": {
+    "consensus_positive_rows": 361,
+    "masked_rows": 146,
+    "sampled_pure_negative_by_split": {
+      "calibration": 24,
+      "dev": 36,
+      "train": 240
+    },
+    "sampled_pure_negative_rows": 300,
+    "seed": "POLICY-STUDY-03-THIRD-REVIEW-20261203",
+    "selection_manifest_sha256": "8b41d00d394cc28bc9c8bc4fa541931728cdcc519ae00d21277880e5a043b9d2"
+  },
+  "third_reviewer": {
+    "covered_rows": 703,
+    "distinct_sessions": 105,
+    "model_family": "OpenAI GPT",
+    "platform": "codex exec CLI (ephemeral, read-only, mcp_servers={})",
+    "requested_model_slug": "gpt-6-luna",
+    "target_rows": 761
+  }
+}

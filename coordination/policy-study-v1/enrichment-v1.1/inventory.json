@@ -1,0 +1,482 @@
+{
+  "cue_matched_unsampled_total_pretrim": 62,
+  "cue_rules_sha256": "896dc3a9d58d656410008d841ab64bf52b6e3f20e2b4641cd95360e4a5897c98",
+  "date": "2026-12-07",
+  "existing_train_units_count": 38,
+  "historical_pre2025_summary": {
+    "candidate_docs": 99,
+    "clean_components": 98,
+    "clean_isolated_docs": 98,
+    "collisions_excluded": {
+      "protected_64_exact": 1
+    },
+    "final_new_train_rows_after_trim": 976,
+    "final_total_train_groups": 136,
+    "final_total_train_rows": 1968,
+    "path_c_rows_pretrim": 927,
+    "v11_pre_label_seal_sha256": "d0ff14c34d3b46eb2fad1408e214d7070e52ca2b1f43397f8096e9d6a235a5a2"
+  },
+  "inventory_version": "POLICY-TRAIN-INVENTORY/1.1",
+  "total_eligible_targets_in_38_units": 2045,
+  "total_unsampled_eligible_targets": 1053,
+  "units_distribution": [
+    {
+      "cue_matched_unsampled_targets": 5,
+      "eligible_targets": 116,
+      "opaque_train_group_id": "POLGRP-0c51f18b8e2faaa5de1578b3e6ebebff",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 84,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 28,
+      "opaque_train_group_id": "POLGRP-167e6a7875c8a8a73b72be5ff37794b8",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "意见"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 28
+    },
+    {
+      "cue_matched_unsampled_targets": 1,
+      "eligible_targets": 49,
+      "opaque_train_group_id": "POLGRP-1ab45afca1f974177a25162ea0b4301a",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "意见"
+      ],
+      "unsampled_eligible_targets": 17,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 4,
+      "opaque_train_group_id": "POLGRP-1c29553ee12387effc29a6715df2dc0f",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通告"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 4
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 18,
+      "opaque_train_group_id": "POLGRP-20776e869544fd591dfc71668ceede2b",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 18
+    },
+    {
+      "cue_matched_unsampled_targets": 5,
+      "eligible_targets": 347,
+      "opaque_train_group_id": "POLGRP-22646f82b6f6d7a420b772e2018ec602",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 315,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 1,
+      "eligible_targets": 68,
+      "opaque_train_group_id": "POLGRP-28f5b62507caccc1b1b699d4f11b7ed8",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 37,
+      "v1_0_selected_targets": 31
+    },
+    {
+      "cue_matched_unsampled_targets": 4,
+      "eligible_targets": 57,
+      "opaque_train_group_id": "POLGRP-3324d4a8a5a4bc51b8a5b0a673725a0e",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 25,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 30,
+      "opaque_train_group_id": "POLGRP-34775e1552fdcad7f0e489a16ee21a85",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 30
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 5,
+      "opaque_train_group_id": "POLGRP-36c84e0a6368f7c6853e14a46bed3833",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通告"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 5
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 29,
+      "opaque_train_group_id": "POLGRP-40c2792164235bd8558eef4be4d7a054",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 29
+    },
+    {
+      "cue_matched_unsampled_targets": 4,
+      "eligible_targets": 60,
+      "opaque_train_group_id": "POLGRP-4d9e9bc4ec29266b34a88e9507ed509f",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 28,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 2,
+      "eligible_targets": 74,
+      "opaque_train_group_id": "POLGRP-5310153cc3fc05296ed61d5676c52757",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 43,
+      "v1_0_selected_targets": 31
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 24,
+      "opaque_train_group_id": "POLGRP-53a0fa78d58b9efb9a372ac4a29a663b",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 24
+    },
+    {
+      "cue_matched_unsampled_targets": 4,
+      "eligible_targets": 46,
+      "opaque_train_group_id": "POLGRP-5dae79f09bc344ca0e55779723e81a19",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 14,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 2,
+      "eligible_targets": 51,
+      "opaque_train_group_id": "POLGRP-5edffe5badece627e398e2bec264f4e5",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 19,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 12,
+      "opaque_train_group_id": "POLGRP-65e3b2afc708fc3f69b426655eadcd89",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 12
+    },
+    {
+      "cue_matched_unsampled_targets": 5,
+      "eligible_targets": 84,
+      "opaque_train_group_id": "POLGRP-66335e3dfc00080f1e256d20f181385e",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 52,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 34,
+      "opaque_train_group_id": "POLGRP-88d776b0a19c354c2efd64e230dea046",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 2,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 20,
+      "opaque_train_group_id": "POLGRP-8acc0239eacfcf9ac07d091702d97345",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 20
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 18,
+      "opaque_train_group_id": "POLGRP-8b5125d438d5e6e5d8a9dc518fa19d51",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 18
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 28,
+      "opaque_train_group_id": "POLGRP-8f8ba051ecc1e36e75e2f84c7226ee28",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 28
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 33,
+      "opaque_train_group_id": "POLGRP-902a0f96897c2e3d61edcd63aeb6477b",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 2,
+      "v1_0_selected_targets": 31
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 72,
+      "opaque_train_group_id": "POLGRP-9037cdae5db7ab1d3757ba29e971a132",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 40,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 1,
+      "eligible_targets": 38,
+      "opaque_train_group_id": "POLGRP-9159e766e768e5e018840145c57721a1",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "政府令"
+      ],
+      "unsampled_eligible_targets": 6,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 19,
+      "opaque_train_group_id": "POLGRP-91ad87225876101ba12c462c56c66f87",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 19
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 12,
+      "opaque_train_group_id": "POLGRP-97ec0bac1eeeae13c772ec8ea3d595ff",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 12
+    },
+    {
+      "cue_matched_unsampled_targets": 5,
+      "eligible_targets": 122,
+      "opaque_train_group_id": "POLGRP-a4923e8c39d97d8c6dbb96c9fd21ba26",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "意见"
+      ],
+      "unsampled_eligible_targets": 90,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 24,
+      "opaque_train_group_id": "POLGRP-b3b4eeb5bd24957d87f0af7cfcbea3a2",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 24
+    },
+    {
+      "cue_matched_unsampled_targets": 1,
+      "eligible_targets": 57,
+      "opaque_train_group_id": "POLGRP-b9e7351950dbeef98a9eeab043a1e363",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 25,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 46,
+      "opaque_train_group_id": "POLGRP-bd888c4146e5d309fdbd07011f0d2dc0",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 15,
+      "v1_0_selected_targets": 31
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 43,
+      "opaque_train_group_id": "POLGRP-d87f0aeba8273bdc873631d809de9a68",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 11,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 3,
+      "eligible_targets": 38,
+      "opaque_train_group_id": "POLGRP-db2defeab07cf8905cd31ab5bf356c44",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 6,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 30,
+      "opaque_train_group_id": "POLGRP-ddbb6c6444be8597cb397a87804ccafe",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 30
+    },
+    {
+      "cue_matched_unsampled_targets": 6,
+      "eligible_targets": 129,
+      "opaque_train_group_id": "POLGRP-e79b7de9fb5c613415734249f74cfeb8",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 98,
+      "v1_0_selected_targets": 31
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 8,
+      "opaque_train_group_id": "POLGRP-ed0a1c835dcc3b5f8ef6379a7731c77b",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通告"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 8
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 156,
+      "opaque_train_group_id": "POLGRP-eddff1460e573bcca50a1d10b1d8626d",
+      "stratum": [
+        "2026",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 124,
+      "v1_0_selected_targets": 32
+    },
+    {
+      "cue_matched_unsampled_targets": 0,
+      "eligible_targets": 16,
+      "opaque_train_group_id": "POLGRP-f5b3a8e6c8c4c1469a1ce53215a74731",
+      "stratum": [
+        "2025",
+        "市政府／办公厅",
+        "通知"
+      ],
+      "unsampled_eligible_targets": 0,
+      "v1_0_selected_targets": 16
+    }
+  ],
+  "units_with_unsampled_targets": 21,
+  "v1_0_selected_targets": 992
+}

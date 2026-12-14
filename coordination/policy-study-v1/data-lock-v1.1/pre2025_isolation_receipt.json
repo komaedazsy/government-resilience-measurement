@@ -1,0 +1,41 @@
+{
+  "augmentation_counts": {
+    "final_new_train_rows": 976,
+    "final_total_train_groups": 136,
+    "final_total_train_rows": 1968,
+    "max_train_targets_per_group": 37,
+    "path_ab_existing_38_cue_rows_pretrim": 62,
+    "path_c_pre2025_rows_pretrim": 927,
+    "trimmed_for_batch16": 13,
+    "v10_train_rows_preserved": 992
+  },
+  "cross_group_duplicate_hashes_excluded": 0,
+  "date": "2026-12-03",
+  "decision_id": "POLICY-STUDY-03",
+  "filter_counts": {
+    "gov_work_report_excluded": 76,
+    "too_short": 49,
+    "year_not_2010_2024": 298
+  },
+  "pre2025_candidate_docs": 99,
+  "pre2025_clean_components": 98,
+  "pre2025_clean_isolated_docs": 98,
+  "pre2025_collisions_excluded": {
+    "protected_64_exact": 1
+  },
+  "pre2025_group_cap": 32,
+  "pre2025_source_archives_sha256": {
+    "r13_dev": "04f24efe95937de67f3f8a1950853b3da472a1af055f39fda016e718cfe085f4",
+    "r13_train": "01ef79ba218658a725dfb361fcb56111231a0e6c3c8f8c80baa0089e75bbb139",
+    "r14_locked": "a7679b9a4375af3137767bb7fa99755b58c9d47e13292e71b1be284cb236ec1f"
+  },
+  "protected_reference_sets": {
+    "independent_52_plus_isolated_1_plus_dev_11_units": 64,
+    "original_238_holdout_source_documents": 13,
+    "original_238_payload_opened": false
+  },
+  "receipt_version": "POLICY-PRE2025-TRAIN-ISOLATION/1.1",
+  "seed": "POLICY-STUDY-03-20261203",
+  "train_group_cap": 48,
+  "v11_new_train_targets_sha256": "519874d55d90bd40bb613c711faaa763d298fbc18130448f5da4355af92722cb"
+}

@@ -1,0 +1,49 @@
+{
+  "custodian_isolation_receipt_sha256": "0906d7768848ec78e9e57bcbcb505cb41ee28eebba58e1698550458fe4512a67",
+  "date": "2026-12-03",
+  "decision_id": "POLICY-STUDY-02",
+  "evaluation_queue_receipts": {
+    "policy_challenge": {
+      "blind_inference_input_sha256": "48e808305522f919a032a581d7ba593e7cd10ece95008321a5e66ecfc1994c35",
+      "groups": 4,
+      "private_reference_sha256": "5caa1cc6e281626fa170cf22e7b8fb9c3da74f0ba9d9a598e9a66563627ded7b",
+      "targets": 64
+    },
+    "policy_representative": {
+      "blind_inference_input_sha256": "4f3a9dbd07b9bb529ea26e947f0644360386aa40f0499868b12ecce0cf3dd14c",
+      "groups": 40,
+      "private_reference_sha256": "165669c73de6a10ab41e9f9bdded2cc2834c6cdaf66239d7eec081d473677033",
+      "targets": 547
+    }
+  },
+  "independent_pair_receipts_sha256": "20571e1363bb64ed3cd46359e50ccc6ca6793b3c705d8861e3f588c104f7dc8f",
+  "pre_label_seal_sha256": "d19c0237da35517cbc9d37117319f363ea3abff258e571388d23f516ae104a4e",
+  "privacy": {
+    "custody_storage": "private 0700 directory outside shared git repositories",
+    "predictions_frozen": false,
+    "scored": false,
+    "shared_engineering_side": "aggregate receipt only",
+    "target_labels_or_support_released": false
+  },
+  "protocol_sha256": "41b1e8983fb11e881401ca647d69008d2c8fd73db70c8cb7a86bbc80c9628833",
+  "quota_plan_sha256": "55822cebe27814483eed27234b963d6664889794b77dc674c0184024729c1b81",
+  "quota_sha256": "55822cebe27814483eed27234b963d6664889794b77dc674c0184024729c1b81",
+  "receipt_version": "POLICY-INDEPENDENT-SEAL/1.0",
+  "representative_resampling": {
+    "certainty_stage_multiplier": 1,
+    "group_draws_sha256": "45324d18037cfc75e58e8d1cb8ed3f96e4dc588cbe0de2f34d01c9fc2b1fc1d9",
+    "other_stage": "Rao-Wu rescaled bootstrap with finite population correction",
+    "paired_across_models": true,
+    "replicates": 5000,
+    "within_group_draws_sha256": "7f84c8eafec2f851810857d299f76df5d181c3c118f8dc09163669b839eb6366"
+  },
+  "review_method": {
+    "distinct_model_versions": true,
+    "model_versions": [
+      "gemini-flash (Antigravity workflow)",
+      "gemini-pro (Antigravity workflow)"
+    ],
+    "prompt_sha256": "18805d9753e411d47f774393aeb69ddcbc648122cd48b1534199e48eec8de2e8",
+    "same_model_family": true
+  }
+}
